@@ -8,10 +8,12 @@ Design goals (reliability first):
     a version that is a prefix of a boundary ("9.8" vs "9.8p1") is ambiguous too.
     Ambiguous comparisons are NOT flagged.
   * Version ranges come from NVD's CPE configurations, not hand-written.
+  * Every CVE NVD links to a supported product is downloaded (paged product-wide queries), and
+    CISA's Known Exploited Vulnerabilities catalogue marks the ones exploited in the wild.
 
 Dataset: scryer/data/cve/cves.json (shipped, works offline); updates go to the per-user data dir.
-Update:  python -m scryer cve-update        (refresh curated IDs from NVD)
-         python -m scryer cve-update --add CVE-2024-1234 --product nginx
+Update:  python -m scryer cve-update                    (every product; NVD_API_KEY makes it faster)
+         python -m scryer cve-update --product nginx    (only some products)
 """
 from __future__ import annotations
 
@@ -32,66 +34,85 @@ USER_DB = user_data_dir() / "cve" / "cves.json"                                 
 DEFAULT_DB = BUNDLED_DB  # backwards compatibility
 
 
-def default_db_path() -> Path:
-    """Prefer the user's updated dataset; fall back to the bundled one."""
-    return USER_DB if USER_DB.is_file() else BUNDLED_DB
-NVD_API = "https://services.nvd.nist.gov/rest/json/cves/2.0"
+def _generated(path: Path) -> str:
+    """The dataset's 'generated' timestamp, read from the start of the file (it is the first key)."""
+    try:
+        with open(path, "rb") as f:
+            head = f.read(512).decode("utf-8", "replace")
+    except OSError:
+        return ""
+    m = re.search(r'"generated"\s*:\s*"([^"]+)"', head)
+    return m.group(1) if m else ""
 
-# product key -> display name, CPE vendor:product list, detection aliases (normalized), curated CVE seeds
+
+def default_db_path() -> Path:
+    """The user's updated dataset if it is at least as new as the bundled one, else the bundled one."""
+    if USER_DB.is_file() and _generated(USER_DB) >= _generated(BUNDLED_DB):
+        return USER_DB
+    return BUNDLED_DB
+
+
+NVD_API = "https://services.nvd.nist.gov/rest/json/cves/2.0"
+KEV_URL = "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
+PAGE_SIZE = 2000            # NVD's largest resultsPerPage
+MAX_DESCRIPTION = 1000
+USER_AGENT = "Scryer-CVE-Updater"
+
+# product key -> display name, NVD CPE vendor:product list, detection aliases (normalized)
 PRODUCTS: dict[str, dict] = {
-    "openssh": {"name": "OpenSSH", "cpes": ["openbsd:openssh"], "aliases": ["openssh"],
-                "seeds": ["CVE-2024-6387", "CVE-2023-38408", "CVE-2023-51385", "CVE-2023-48795", "CVE-2021-41617",
-                          "CVE-2020-15778", "CVE-2018-15473", "CVE-2016-6210", "CVE-2025-26465", "CVE-2025-26466",
-                          "CVE-2016-0777"]},
-    "nginx": {"name": "nginx", "cpes": ["f5:nginx", "nginx:nginx", "igor_sysoev:nginx"], "aliases": ["nginx"],
-              "seeds": ["CVE-2021-23017", "CVE-2019-9511", "CVE-2019-9513", "CVE-2019-9516", "CVE-2022-41741",
-                        "CVE-2022-41742", "CVE-2017-7529", "CVE-2013-2028", "CVE-2024-7347"]},
+    "openssh": {"name": "OpenSSH", "cpes": ["openbsd:openssh"], "aliases": ["openssh"]},
+    "nginx": {"name": "nginx", "cpes": ["f5:nginx", "nginx:nginx", "igor_sysoev:nginx"], "aliases": ["nginx"]},
     "apache_httpd": {"name": "Apache HTTP Server", "cpes": ["apache:http_server"],
-                     "aliases": ["apache", "apachehttpd", "apachehttpserver"],
-                     "seeds": ["CVE-2021-41773", "CVE-2021-42013", "CVE-2021-40438", "CVE-2021-44790", "CVE-2022-22720",
-                               "CVE-2022-31813", "CVE-2023-25690", "CVE-2024-38476", "CVE-2024-38474", "CVE-2019-0211",
-                               "CVE-2021-26691", "CVE-2022-23943"]},
-    "vsftpd": {"name": "vsftpd", "cpes": ["vsftpd_project:vsftpd", "beasts:vsftpd"], "aliases": ["vsftpd"],
-               "seeds": ["CVE-2011-2523", "CVE-2021-3618", "CVE-2015-1419"]},
-    "proftpd": {"name": "ProFTPD", "cpes": ["proftpd:proftpd", "proftpd_project:proftpd"], "aliases": ["proftpd"],
-                "seeds": ["CVE-2015-3306", "CVE-2019-12815", "CVE-2020-9273", "CVE-2019-18217"]},
-    "php": {"name": "PHP", "cpes": ["php:php"], "aliases": ["php"],
-            "seeds": ["CVE-2019-11043", "CVE-2024-4577", "CVE-2022-31625", "CVE-2021-21703", "CVE-2024-2756",
-                      "CVE-2023-3824", "CVE-2022-31626"]},
-    "wordpress": {"name": "WordPress", "cpes": ["wordpress:wordpress"], "aliases": ["wordpress"],
-                  "seeds": ["CVE-2022-21661", "CVE-2022-21662", "CVE-2022-21663", "CVE-2022-21664", "CVE-2023-2745",
-                            "CVE-2021-39200", "CVE-2021-39201"]},
-    "drupal": {"name": "Drupal", "cpes": ["drupal:drupal"], "aliases": ["drupal"],
-               "seeds": ["CVE-2018-7600", "CVE-2018-7602", "CVE-2019-6340", "CVE-2014-3704", "CVE-2020-13671"]},
-    "joomla": {"name": "Joomla!", "cpes": ["joomla:joomla!"], "aliases": ["joomla"],
-               "seeds": ["CVE-2023-23752", "CVE-2015-8562", "CVE-2017-8917"]},
-    "jquery": {"name": "jQuery", "cpes": ["jquery:jquery"], "aliases": ["jquery"],
-               "seeds": ["CVE-2020-11022", "CVE-2020-11023", "CVE-2019-11358", "CVE-2015-9251"]},
-    "bootstrap": {"name": "Bootstrap", "cpes": ["getbootstrap:bootstrap"], "aliases": ["bootstrap"],
-                  "seeds": ["CVE-2019-8331", "CVE-2018-14040", "CVE-2018-14041", "CVE-2018-14042", "CVE-2024-6531"]},
-    "mysql": {"name": "MySQL", "cpes": ["oracle:mysql", "mysql:mysql"], "aliases": ["mysql"],
-              "seeds": ["CVE-2012-2122", "CVE-2016-6662"]},
-    "mariadb": {"name": "MariaDB", "cpes": ["mariadb:mariadb"], "aliases": ["mariadb"],
-                "seeds": ["CVE-2021-27928", "CVE-2012-2122"]},
-    "exim": {"name": "Exim", "cpes": ["exim:exim"], "aliases": ["exim"],
-             "seeds": ["CVE-2019-10149", "CVE-2020-28017", "CVE-2023-42115"]},
-    "memcached": {"name": "memcached", "cpes": ["memcached:memcached"], "aliases": ["memcached"],
-                  "seeds": ["CVE-2016-8704", "CVE-2018-1000115"]},
-    "redis": {"name": "Redis", "cpes": ["redis:redis", "redislabs:redis"], "aliases": ["redis"],
-              "seeds": ["CVE-2022-24834", "CVE-2021-32675"]},
-    "werkzeug": {"name": "Werkzeug", "cpes": ["palletsprojects:werkzeug"], "aliases": ["werkzeug"],
-                 "seeds": ["CVE-2023-25577", "CVE-2024-34069"]},
-    "gunicorn": {"name": "Gunicorn", "cpes": ["gunicorn:gunicorn"], "aliases": ["gunicorn"], "seeds": ["CVE-2024-1135"]},
-    "express": {"name": "Express", "cpes": ["expressjs:express", "openjsf:express"], "aliases": ["express"],
-                "seeds": ["CVE-2024-29041"]},
-    "nextjs": {"name": "Next.js", "cpes": ["vercel:next.js"], "aliases": ["nextjs"], "seeds": ["CVE-2025-29927"]},
-    "jetty": {"name": "Eclipse Jetty", "cpes": ["eclipse:jetty"], "aliases": ["jetty"],
-              "seeds": ["CVE-2021-28164", "CVE-2021-34429"]},
-    "openresty": {"name": "OpenResty", "cpes": ["openresty:openresty"], "aliases": ["openresty"],
-                  "seeds": ["CVE-2021-23017"]},
+                     "aliases": ["apache", "apachehttpd", "apachehttpserver"]},
+    "vsftpd": {"name": "vsftpd", "cpes": ["vsftpd_project:vsftpd", "beasts:vsftpd"], "aliases": ["vsftpd"]},
+    "proftpd": {"name": "ProFTPD", "cpes": ["proftpd:proftpd", "proftpd_project:proftpd"], "aliases": ["proftpd"]},
+    "php": {"name": "PHP", "cpes": ["php:php"], "aliases": ["php"]},
+    "wordpress": {"name": "WordPress", "cpes": ["wordpress:wordpress"], "aliases": ["wordpress"]},
+    "drupal": {"name": "Drupal", "cpes": ["drupal:drupal"], "aliases": ["drupal"]},
+    "joomla": {"name": "Joomla!", "cpes": ["joomla:joomla!"], "aliases": ["joomla"]},
+    "jquery": {"name": "jQuery", "cpes": ["jquery:jquery"], "aliases": ["jquery"]},
+    "bootstrap": {"name": "Bootstrap", "cpes": ["getbootstrap:bootstrap"], "aliases": ["bootstrap"]},
+    "mysql": {"name": "MySQL", "cpes": ["oracle:mysql", "oracle:mysql_server", "mysql:mysql"], "aliases": ["mysql"]},
+    "mariadb": {"name": "MariaDB", "cpes": ["mariadb:mariadb"], "aliases": ["mariadb"]},
+    "exim": {"name": "Exim", "cpes": ["exim:exim"], "aliases": ["exim"]},
+    "memcached": {"name": "memcached", "cpes": ["memcached:memcached"], "aliases": ["memcached"]},
+    "redis": {"name": "Redis", "cpes": ["redis:redis", "redislabs:redis"], "aliases": ["redis"]},
+    "werkzeug": {"name": "Werkzeug", "cpes": ["palletsprojects:werkzeug"], "aliases": ["werkzeug"]},
+    "gunicorn": {"name": "Gunicorn", "cpes": ["gunicorn:gunicorn"], "aliases": ["gunicorn"]},
+    "express": {"name": "Express", "cpes": ["expressjs:express", "openjsf:express"], "aliases": ["express"]},
+    "nextjs": {"name": "Next.js", "cpes": ["vercel:next.js"], "aliases": ["nextjs"]},
+    "jetty": {"name": "Eclipse Jetty", "cpes": ["eclipse:jetty"], "aliases": ["jetty"]},
+    "openresty": {"name": "OpenResty", "cpes": ["openresty:openresty"], "aliases": ["openresty"]},
+    "openssl": {"name": "OpenSSL", "cpes": ["openssl:openssl"], "aliases": ["openssl"]},
+    "lighttpd": {"name": "lighttpd", "cpes": ["lighttpd:lighttpd"], "aliases": ["lighttpd"]},
+    "squid": {"name": "Squid", "cpes": ["squid-cache:squid"], "aliases": ["squid"]},
+    "varnish": {"name": "Varnish Cache", "aliases": ["varnish", "varnishcache"],
+                "cpes": ["varnish_cache_project:varnish_cache", "varnish-software:varnish_cache",
+                         "varnish-cache:varnish", "varnish-cache:varnish_cache"]},
+    "iis": {"name": "Microsoft IIS", "cpes": ["microsoft:internet_information_services"],
+            "aliases": ["microsoftiis", "iis", "internetinformationservices"]},
+    "tomcat": {"name": "Apache Tomcat", "cpes": ["apache:tomcat"], "aliases": ["tomcat", "apachetomcat"]},
+    "jenkins": {"name": "Jenkins", "cpes": ["jenkins:jenkins"], "aliases": ["jenkins"]},
+    "grafana": {"name": "Grafana", "cpes": ["grafana:grafana"], "aliases": ["grafana"]},
+    "elasticsearch": {"name": "Elasticsearch", "cpes": ["elastic:elasticsearch", "elasticsearch:elasticsearch"],
+                      "aliases": ["elasticsearch"]},
+    "kibana": {"name": "Kibana", "cpes": ["elastic:kibana"], "aliases": ["kibana"]},
+    "confluence": {"name": "Confluence", "aliases": ["confluence", "atlassianconfluence"],
+                   "cpes": ["atlassian:confluence_server", "atlassian:confluence_data_center", "atlassian:confluence"]},
+    "jira": {"name": "Jira", "aliases": ["jira", "atlassianjira"],
+             "cpes": ["atlassian:jira", "atlassian:jira_server", "atlassian:jira_data_center",
+                      "atlassian:jira_software_data_center"]},
+    "webmin": {"name": "Webmin", "cpes": ["webmin:webmin"], "aliases": ["webmin", "miniserv"]},
+    "dropbear": {"name": "Dropbear SSH", "cpes": ["dropbear_ssh_project:dropbear_ssh"], "aliases": ["dropbear", "dropbearssh"]},
+    "filezilla_server": {"name": "FileZilla Server", "cpes": ["filezilla-project:filezilla_server"],
+                         "aliases": ["filezillaserver"]},
+    "couchdb": {"name": "Apache CouchDB", "cpes": ["apache:couchdb"], "aliases": ["couchdb", "apachecouchdb"]},
+    "gitea": {"name": "Gitea", "cpes": ["gitea:gitea"], "aliases": ["gitea"]},
+    "phpmyadmin": {"name": "phpMyAdmin", "cpes": ["phpmyadmin:phpmyadmin"], "aliases": ["phpmyadmin"]},
 }
 _ALIAS = {a: k for k, p in PRODUCTS.items() for a in p["aliases"]}
-PRERELEASE = {"alpha", "beta", "rc", "pre", "dev", "a", "b", "snapshot"}
+# single letters are patch releases (OpenSSL 1.0.2a comes after 1.0.2), not pre-releases
+PRERELEASE = {"alpha", "beta", "rc", "pre", "dev", "snapshot"}
 
 
 # ------------------------------------------------------------------ products & versions
@@ -210,10 +231,22 @@ class CVEDatabase:
 
 
 # ------------------------------------------------------------------ NVD updater
+class UpdateError(Exception):
+    """The vulnerability data could not be updated. The previous data file is untouched."""
+
+
 def _cpe_vp(criteria: str) -> tuple[str, str, str, str]:
     parts = re.split(r"(?<!\\):", criteria)
     vendor, product, version, update = parts[3], parts[4], parts[5], parts[6]
     return vendor.replace("\\", ""), product.replace("\\", ""), version.replace("\\", ""), update.replace("\\", "")
+
+
+def cpe_query(vendor_product: str) -> str:
+    """'joomla:joomla!' -> 'cpe:2.3:a:joomla:joomla\\!', the form NVD's virtualMatchString expects."""
+    def esc(s: str) -> str:
+        return re.sub(r"([^A-Za-z0-9._\-])", r"\\\1", s)
+    vendor, product = vendor_product.split(":", 1)
+    return f"cpe:2.3:a:{esc(vendor)}:{esc(product)}"
 
 
 def parse_nvd_cve(cve: dict) -> dict:
@@ -237,7 +270,6 @@ def parse_nvd_cve(cve: dict) -> dict:
                     if ver in ("*", "-", ""):
                         continue  # unbounded: would flag every version -> skip for reliability
                     r = {"exact": ver + ("" if upd in ("*", "-", "") else upd)}
-                r["cpe"] = f"{vendor}:{prod}"
                 if r not in affects.setdefault(key, []):
                     affects[key].append(r)
     metrics, cvss = cve.get("metrics", {}), {}
@@ -249,85 +281,173 @@ def parse_nvd_cve(cve: dict) -> dict:
                     "severity": d.get("baseSeverity") or e.get("baseSeverity"), "vector": d.get("vectorString")}
             break
     desc = next((d["value"] for d in cve.get("descriptions", []) if d.get("lang") == "en"), "")
+    desc = re.sub(r"\s+", " ", desc).strip()
+    if len(desc) > MAX_DESCRIPTION:
+        desc = desc[:MAX_DESCRIPTION - 3].rsplit(" ", 1)[0] + "..."
+    kev_date = (cve.get("cisaExploitAdd") or "")[:10] or None
     return {
-        "id": cve["id"], "published": cve.get("published", "")[:10], "cvss": cvss,
-        "description": re.sub(r"\s+", " ", desc).strip(),
+        "id": cve["id"], "published": cve.get("published", "")[:10], "cvss": cvss, "description": desc,
         "cwe": sorted({d["value"] for w in cve.get("weaknesses", []) for d in w.get("description", [])
                        if d.get("value", "").startswith("CWE-")}),
-        "kev": bool(cve.get("cisaExploitAdd")),
+        "kev": bool(kev_date), "kev_date": kev_date, "ransomware": False,
         "url": f"https://nvd.nist.gov/vuln/detail/{cve['id']}",
         "affects": affects,
     }
 
 
-def fetch_nvd(cve_id: str, api_key: str | None = None, timeout: int = 30) -> dict | None:
-    url = f"{NVD_API}?{urllib.parse.urlencode({'cveId': cve_id})}"
-    req = urllib.request.Request(url, headers={"User-Agent": "Scryer-CVE-Updater", **({"apiKey": api_key} if api_key else {})})
+def fetch_json(url: str, api_key: str | None = None, timeout: int = 120) -> dict:
+    """GET a JSON document, retrying rate limits and network errors. The NVD API key goes to NVD only."""
+    headers = {"User-Agent": USER_AGENT}
+    if api_key and url.startswith(NVD_API):
+        headers["apiKey"] = api_key
+    req = urllib.request.Request(url, headers=headers)
     for attempt in range(4):
         try:
             with urllib.request.urlopen(req, timeout=timeout) as resp:
-                vulns = json.load(resp).get("vulnerabilities", [])
-                return vulns[0]["cve"] if vulns else None
+                return json.loads(resp.read())
         except urllib.error.HTTPError as e:
-            if e.code in (403, 429, 503) and attempt < 3:
+            if e.code in (403, 429, 500, 502, 503, 504) and attempt < 3:
                 time.sleep(10 * (attempt + 1))
                 continue
             raise
-        except urllib.error.URLError:
+        except (urllib.error.URLError, TimeoutError, ConnectionError):
             if attempt < 3:
-                time.sleep(5)
+                time.sleep(5 * (attempt + 1))
                 continue
             raise
-    return None
+    raise AssertionError("unreachable")
 
 
-def update_database(path: str | Path | None = None, extra: dict[str, list[str]] | None = None, log=print) -> Path:
-    """Fetch every curated seed (plus extra {product: [ids]}) from NVD and write the dataset."""
+def fetch_product(cpe: str, fetch) -> list[dict]:
+    """Every NVD CVE whose configurations name this vendor:product, across all result pages."""
+    out, start = [], 0
+    while True:
+        q = urllib.parse.urlencode({"virtualMatchString": cpe_query(cpe), "resultsPerPage": PAGE_SIZE,
+                                    "startIndex": start})
+        page = fetch(f"{NVD_API}?{q}&noRejected")
+        vulns = page.get("vulnerabilities") or []
+        out += [v["cve"] for v in vulns]
+        start += len(vulns)
+        if not vulns or start >= int(page.get("totalResults") or 0):
+            return out
+
+
+def kev_catalog(fetch) -> dict[str, dict]:
+    """CISA's Known Exploited Vulnerabilities: {cve_id: {"date": added, "ransomware": bool}}."""
+    return {v["cveID"]: {"date": v.get("dateAdded"),
+                         "ransomware": (v.get("knownRansomwareCampaignUse") or "").lower() == "known"}
+            for v in fetch(KEV_URL).get("vulnerabilities", []) if v.get("cveID")}
+
+
+def _compact(rec: dict) -> dict:
+    """Bring a record from an older dataset up to the current format."""
+    rec.setdefault("kev", False)
+    rec.setdefault("kev_date", None)
+    rec.setdefault("ransomware", False)
+    rec["affects"] = {k: [{x: y for x, y in r.items() if x != "cpe"} for r in rs] for k, rs in rec["affects"].items()}
+    return rec
+
+
+def _id_order(c: dict) -> list:
+    return [int(x) if x.isdigit() else x for x in c["id"].split("-")]
+
+
+def _write_atomically(out: Path, data: dict) -> None:
+    """One CVE per line (readable diffs), written to a temp file and swapped in."""
+    head = json.dumps({k: v for k, v in data.items() if k != "cves"}, separators=(",", ":"))[:-1]
+    body = ",\n".join(json.dumps(c, separators=(",", ":")) for c in data["cves"])
+    out.parent.mkdir(parents=True, exist_ok=True)
+    tmp = out.with_name(out.name + ".tmp")
+    try:
+        tmp.write_bytes(f'{head},"cves":[\n{body}\n]}}\n'.encode("utf-8"))
+        os.replace(tmp, out)
+    finally:
+        tmp.unlink(missing_ok=True)
+
+
+def update_database(path: str | Path | None = None, products: list[str] | None = None, log=print,
+                    fetch=None, delay: float | None = None) -> Path:
+    """Download every NVD CVE for `products` (default: all) and CISA's KEV catalogue, keep the previous
+    records of products not refreshed (or that failed), and write the dataset atomically.
+    Raises UpdateError when no product could be downloaded; the previous file is then untouched."""
     out = Path(path) if path else USER_DB
-    seed = out if out.is_file() else default_db_path()
+    keys = list(products) if products else list(PRODUCTS)
+    unknown = [k for k in keys if k not in PRODUCTS]
+    if unknown:
+        raise UpdateError(f"unknown product key(s): {', '.join(unknown)}. Known: {', '.join(PRODUCTS)}")
     api_key = os.environ.get("NVD_API_KEY")
-    delay = 0.7 if api_key else 6.2          # NVD public rate limits: 5 req/30s, 50 req/30s with a key
-    wanted: dict[str, set[str]] = {}
-    for k, p in PRODUCTS.items():
-        for cid in p["seeds"]:
-            wanted.setdefault(cid, set()).add(k)
-    for k, ids in (extra or {}).items():
-        for cid in ids:
-            wanted.setdefault(cid.upper(), set()).add(k)
-    old = {}
-    if seed.is_file():
-        old = {c["id"]: c for c in json.loads(seed.read_text(encoding="utf-8")).get("cves", [])}
-    records, failed = [], []
-    for i, (cid, keys) in enumerate(sorted(wanted.items())):
-        if i:
-            time.sleep(delay)
+    if fetch is None:
+        def fetch(url):
+            return fetch_json(url, api_key)
+    if delay is None:
+        delay = 0.7 if api_key else 6.2          # NVD public rate limits: 5 req/30s, 50 req/30s with a key
+    last = [float("-inf")]
+
+    def nvd(url):
+        wait = last[0] + delay - time.monotonic()
+        if wait > 0:
+            time.sleep(wait)
         try:
-            raw = fetch_nvd(cid, api_key)
-        except Exception as e:
-            raw = None
-            log(f"  ! {cid}: {e}")
-        if not raw:
-            if cid in old:
-                records.append(old[cid])
-                log(f"  ~ {cid}: fetch failed, kept previous record")
-            else:
-                failed.append(cid)
+            return fetch(url)
+        finally:
+            last[0] = time.monotonic()
+
+    seed = out if out.is_file() else default_db_path()
+    previous = json.loads(seed.read_text(encoding="utf-8")).get("cves", []) if seed.is_file() else []
+    try:
+        kev = kev_catalog(fetch)
+        log(f"CISA: {len(kev):,} vulnerabilities known to be exploited in the wild")
+    except Exception as e:  # noqa: BLE001 - any failure here only costs the fresher KEV marks
+        kev = None
+        log(f"  ! CISA catalogue: {e}; using NVD's exploited marks only")
+
+    fresh: dict[str, dict] = {}
+    done, errors = set(), []
+    for i, key in enumerate(keys, 1):
+        name = PRODUCTS[key]["name"]
+        try:
+            raws = [raw for cpe in PRODUCTS[key]["cpes"] for raw in fetch_product(cpe, nvd)]
+        except Exception as e:  # noqa: BLE001 - one product failing must not lose the others
+            errors.append(f"{name}: {e}")
+            log(f"  ! [{i}/{len(keys)}] {name}: {e}; kept the previous data")
             continue
-        rec = parse_nvd_cve(raw)
-        rec["affects"] = {k: v for k, v in rec["affects"].items() if k in keys or k in PRODUCTS}
-        if not any(rec["affects"].get(k) for k in keys):
-            log(f"  - {cid}: no bounded version ranges for {', '.join(sorted(keys))}; skipped")
+        found = set()
+        for raw in raws:
+            rec = parse_nvd_cve(raw)
+            if rec["affects"]:
+                fresh[rec["id"]] = rec
+                if key in rec["affects"]:
+                    found.add(rec["id"])
+        done.add(key)
+        log(f"  [{i}/{len(keys)}] {name}: {len(found):,} CVEs")
+    if not done:
+        raise UpdateError("could not download vulnerability data: " + "; ".join(errors))
+
+    records = dict(fresh)
+    for c in previous:
+        keep = {k: r for k, r in c.get("affects", {}).items() if r and k in PRODUCTS and k not in done}
+        if not keep:
             continue
-        records.append(rec)
-        log(f"  + {cid} [{rec['cvss'].get('score')}] {', '.join(f'{k}:{len(v)} range(s)' for k, v in rec['affects'].items())}")
+        cur = records.get(c["id"])
+        if cur is None:
+            records[c["id"]] = _compact({**c, "affects": keep})
+        else:
+            for k, r in _compact({**c, "affects": keep})["affects"].items():
+                cur["affects"].setdefault(k, r)
+    if kev is not None:
+        for rec in records.values():
+            if hit := kev.get(rec["id"]):
+                rec["kev"], rec["kev_date"], rec["ransomware"] = True, hit["date"] or rec.get("kev_date"), hit["ransomware"]
+
     data = {
         "generated": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-        "source": "NVD CVE API 2.0 (curated CVE IDs; ranges from NVD CPE configurations)",
+        "source": "NVD CVE API 2.0 (every CVE per product CPE; ranges from NVD CPE configurations) + CISA KEV",
         "products": {k: {"name": p["name"], "cpes": p["cpes"]} for k, p in PRODUCTS.items()},
-        "cves": sorted(records, key=lambda c: c["id"]),
+        "cves": sorted(records.values(), key=_id_order),
     }
-    out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(json.dumps(data, indent=1), encoding="utf-8")
-    if failed:
-        log(f"  ! not found / failed: {', '.join(failed)}")
+    _write_atomically(out, data)
+    exploited = sum(1 for c in data["cves"] if c.get("kev"))
+    log(f"Saved {len(data['cves']):,} CVEs ({exploited:,} exploited in the wild) to {out}")
+    if errors:
+        log(f"  ! Not updated, previous data kept: {'; '.join(errors)}")
     return out

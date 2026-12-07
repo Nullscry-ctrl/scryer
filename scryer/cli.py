@@ -47,10 +47,10 @@ def build_parser() -> argparse.ArgumentParser:
     common(sub.add_parser("validate", help="check targets against scope (no network traffic to targets)"))
     sub.add_parser("modules", help="list available modules")
     sub.add_parser("gui", help="open the Scryer desktop app (the same window as Scryer.exe)")
-    cu = sub.add_parser("cve-update", help="refresh the offline CVE dataset from the NVD API (optional NVD_API_KEY env)")
-    cu.add_argument("--add", nargs="+", default=[], metavar="CVE-ID", help="extra CVE IDs to include")
-    cu.add_argument("--product", help="product key the --add IDs belong to (see cve-lookup --products)")
-    cu.add_argument("--db", help="dataset path (default: built-in)")
+    cu = sub.add_parser("cve-update", help="download every known CVE for the products Scryer detects (NVD) and "
+                        "CISA's exploited-in-the-wild list; set NVD_API_KEY to make it faster")
+    cu.add_argument("--product", nargs="+", metavar="KEY", help="only these products (see cve-lookup --products)")
+    cu.add_argument("--db", help="dataset path (default: your user data folder)")
     cl = sub.add_parser("cve-lookup", help="check a product/version against the offline CVE dataset")
     cl.add_argument("product", nargs="?")
     cl.add_argument("version", nargs="?")
@@ -97,11 +97,13 @@ def _confirm(args, scope, console, log) -> bool:
 def _cve_cmd(args, console, log) -> int:
     from scryer import cvedb
     if args.cmd == "cve-update":
-        if args.add and args.product not in cvedb.PRODUCTS:
-            log.error(f"--add needs --product, one of: {', '.join(cvedb.PRODUCTS)}")
+        log.info("Downloading vulnerability data from NVD and CISA (no traffic to any target). Without "
+                 "NVD_API_KEY this takes 10 to 20 minutes...")
+        try:
+            path = cvedb.update_database(args.db, args.product, log=console.print)
+        except cvedb.UpdateError as e:
+            log.error(str(e))
             return EXIT_CONFIG
-        log.info("Updating CVE dataset from NVD (no target traffic; this can take several minutes)...")
-        path = cvedb.update_database(args.db, {args.product: args.add} if args.add else None, log=console.print)
         log.ok(f"CVE dataset written: {path}")
         return EXIT_OK
     if args.products or not (args.product and args.version):
@@ -112,7 +114,8 @@ def _cve_cmd(args, console, log) -> int:
     status, hits = db.match(args.product, args.version)
     log.info(f"{args.product} {args.version}: status={status}, {len(hits)} potential match(es)")
     for cve, ranges in hits:
-        console.print(f"  [bold]{cve['id']}[/] CVSS {cve['cvss'].get('score')}  affected: "
+        exploited = " [red]exploited in the wild[/]" if cve.get("kev") else ""
+        console.print(f"  [bold]{cve['id']}[/] CVSS {cve['cvss'].get('score')}{exploited}  affected: "
                       f"{'; '.join(cvedb.describe_range(r) for r in ranges)}")
     return EXIT_OK
 

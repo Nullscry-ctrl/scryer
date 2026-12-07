@@ -18,6 +18,7 @@ def cmp(a, b):
     ("1.18.0", "1.20.1", -1), ("1.20.1", "1.20.1", 0), ("1.20.10", "1.20.9", 1),   # numeric, not lexical
     ("2.4.41", "2.4.5", 1), ("8.9p1", "9.8p1", -1), ("9.8p1", "9.8", 1), ("9.3p2", "9.3p1", 1),
     ("2.0.0-beta1", "2.0.0", -1), ("2.0.0rc1", "2.0.0", -1), ("1.0.2k", "1.0.2", 1),
+    ("1.0.2a", "1.0.2", 1), ("1.0.2b", "1.0.2a", 1),                                # OpenSSL letter releases
 ])
 def test_version_compare(a, b, expected):
     assert cmp(a, b) == expected
@@ -75,7 +76,7 @@ def test_db_match_in_range(db):
     ("nginx", "1.18", "imprecise"),       # prefix of 1.18.0 / 1.20.1 boundaries
     ("nginx", None, "no-version"),
     ("nginx", "", "no-version"),
-    ("lighttpd", "1.4.0", "unknown-product"),
+    ("Caddy", "2.7.6", "unknown-product"),
     ("OpenSSH", "9.8p1", "ok"),           # fixed release
 ])
 def test_db_must_not_flag(db, product, version, status):
@@ -101,8 +102,8 @@ def test_parse_nvd_drops_unbounded_and_non_vulnerable():
                {"negate": True, "cpeMatch": [{"vulnerable": True, "criteria": "cpe:2.3:a:f5:nginx:9.9.9:*:*:*:*:*:*:*"}]}]}]}
     rec = parse_nvd_cve(nvd)
     assert rec["cvss"]["score"] == 9.8
-    assert rec["affects"] == {"nginx": [{"end_excl": "1.2.3", "cpe": "f5:nginx"}],
-                              "openssh": [{"exact": "8.9p1", "cpe": "openbsd:openssh"}]}
+    assert rec["affects"] == {"nginx": [{"end_excl": "1.2.3"}], "openssh": [{"exact": "8.9p1"}]}
+    assert (rec["kev"], rec["kev_date"], rec["ransomware"]) == (False, None, False)
 
 
 def test_bundled_dataset_sanity():
@@ -117,7 +118,7 @@ def test_bundled_dataset_sanity():
     assert not ids("jquery", "3.6.0") & {"CVE-2020-11022", "CVE-2020-11023"}
     for c in db.data["cves"]:  # every shipped record is bounded
         for ranges in c["affects"].values():
-            assert all(set(r) - {"cpe"} for r in ranges), c["id"]
+            assert ranges and all(ranges), c["id"]
 
 
 def test_cve_module_labels_and_skips(tmp_path, make_ctx, db):
