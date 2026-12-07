@@ -1,6 +1,7 @@
 """Shared fixtures. Every network primitive is mocked: tests are offline and fast."""
 from __future__ import annotations
 
+import asyncio.proactor_events
 import socket
 import textwrap
 
@@ -50,8 +51,20 @@ def no_real_network(monkeypatch):
     """Fail loudly if any test reaches for the real network or DNS."""
     def blocked(*a, **k):
         raise AssertionError(f"real network access attempted: {a[:2]}")
+    real_connect, real_socketpair = socket.socket.connect, socket.socketpair
+
+    def socketpair(*a, **k):
+        # Windows has no native socketpair(): Python emulates it with a loopback connect() to its
+        # own listener, and asyncio calls it to create every event loop. Allow only that connect.
+        with pytest.MonkeyPatch.context() as m:
+            m.setattr(socket.socket, "connect", real_connect)
+            return real_socketpair(*a, **k)
     monkeypatch.setattr(socket, "create_connection", blocked)
     monkeypatch.setattr(socket.socket, "connect", blocked)
+    monkeypatch.setattr(socket, "socketpair", socketpair)
+    # asyncio.run()'s default loop on Windows (Proactor) connects via ConnectEx, not socket.connect().
+    monkeypatch.setattr(asyncio.proactor_events.BaseProactorEventLoop, "sock_connect",
+                        lambda loop, sock, address: blocked(sock, address))
 
     fake_dns = {"example.com": "192.0.2.10", "www.example.com": "192.0.2.11",
                 "prod-db.example.com": "192.0.2.12", "evil.org": "203.0.113.5",
