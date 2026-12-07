@@ -419,7 +419,7 @@ def update_database(path: str | Path | None = None, products: list[str] | None =
                 if key in rec["affects"]:
                     found.add(rec["id"])
         done.add(key)
-        log(f"  [{i}/{len(keys)}] {name}: {len(found):,} CVEs")
+        log(f"  [{i}/{len(keys)}] {name}: {len(found):,} CVE{'' if len(found) == 1 else 's'}")
     if not done:
         raise UpdateError("could not download vulnerability data: " + "; ".join(errors))
 

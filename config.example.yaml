@@ -27,7 +27,7 @@ content:
   max_body_kb: 64           # bytes read per response (for signature checks)
 
 cve:
-  database: null            # null = built-in scryer/data/cve/cves.json (update: python -m scryer cve-update)
+  database: null            # null = the newer of the built-in data and your last update (python -m scryer cve-update)
   min_cvss: 0.0             # ignore matches below this CVSS base score
   flag_backported: true     # still report matches on distro builds (e.g. "Ubuntu"), labelled low confidence
 
