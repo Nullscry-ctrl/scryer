@@ -133,12 +133,59 @@ def test_cve_module_labels_and_skips(tmp_path, make_ctx, db):
     host.technologies.append(Technology("Drupal", "9", "cms", 80))         # imprecise, unknown to db anyway
     host.technologies.append(Technology("nginx", None, "server", 8080))    # no version
     asyncio.run(mod.run(host))
-    assert [f.title for f in host.findings] == ["Potential CVE-TEST-3 in OpenSSH 8.9p1"]
+    assert [f.title for f in host.findings] == ["1 known CVE in OpenSSH 8.9p1"]
     f = host.findings[0]
     assert "potential (version-based, not confirmed exploitable)" in f.description
     assert f.severity.value == "high" and "backported" in f.description
+    assert f.exploited is False
     ssh = next(e for e in host.extra["cve"] if e["port"] == 22)
     assert ssh["confidence"].startswith("low")
+
+
+def nginx_db(tmp_path, make_ctx, **opts):
+    from scryer.modules.cve import CVEMatching
+    data = {"products": {"nginx": {"name": "nginx"}}, "cves": [
+        {"id": "CVE-TEST-1", "cvss": {"score": 7.7, "vector": "V1"}, "description": "range bug", "url": "u1",
+         "affects": {"nginx": [RANGE]}},
+        {"id": "CVE-TEST-2", "cvss": {"score": 9.8}, "description": "exact bug", "url": "u2",
+         "affects": {"nginx": [{"exact": "1.18.0"}]}},
+        {"id": "CVE-TEST-4", "cvss": {"score": 5.3}, "description": "exploited bug", "url": "u4",
+         "kev": True, "kev_date": "2024-03-04", "ransomware": True, "affects": {"nginx": [{"end_excl": "1.19.5"}]}},
+    ]}
+    path = tmp_path / "db.json"
+    path.write_text(json.dumps(data), encoding="utf-8")
+    return CVEMatching(make_ctx(cve={"database": str(path), **opts}))
+
+
+def test_cve_module_one_finding_per_product(tmp_path, make_ctx):
+    mod = nginx_db(tmp_path, make_ctx)
+    host = HostResult("t", "192.0.2.10", alive=True, services=[Service(80, name="http", product="nginx", version="1.18.0")])
+    asyncio.run(mod.run(host))
+    (f,) = host.findings
+    assert f.title == "3 known CVEs in nginx 1.18.0, 1 exploited in the wild"
+    assert f.severity.value == "critical" and f.exploited is True and f.port == 80
+    d = f.description
+    assert d.index("CVE-TEST-4") < d.index("CVE-TEST-2") < d.index("CVE-TEST-1")   # exploited first, then CVSS
+    assert "exploited in the wild" in d and "ransomware" in d
+    assert f.remediation.startswith("Upgrade nginx to 1.20.1 or later")
+    (entry,) = host.extra["cve"]
+    assert [m["id"] for m in entry["matches"]] == ["CVE-TEST-4", "CVE-TEST-2", "CVE-TEST-1"]
+    assert entry["matches"][0]["ransomware"] is True and entry["matches"][0]["kev_date"] == "2024-03-04"
+
+
+def test_cve_module_min_cvss_drops_low_scores_from_the_issue(tmp_path, make_ctx):
+    mod = nginx_db(tmp_path, make_ctx, min_cvss=7)
+    host = HostResult("t", "192.0.2.10", alive=True, services=[Service(80, name="http", product="nginx", version="1.18.0")])
+    asyncio.run(mod.run(host))
+    (f,) = host.findings
+    assert f.title == "2 known CVEs in nginx 1.18.0" and f.exploited is False
+
+
+def test_findings_sort_exploited_first_then_severity():
+    from scryer.models import Finding, Severity, finding_order
+    fs = [Finding("crit", Severity.CRITICAL, "", "", "m", 22), Finding("low", Severity.LOW, "", "", "m", 80),
+          Finding("kev", Severity.MEDIUM, "", "", "m", 443, exploited=True)]
+    assert [f.title for f in sorted(fs, key=finding_order)] == ["kev", "crit", "low"]
 
 
 @pytest.mark.parametrize("version,bound_key,bound", [

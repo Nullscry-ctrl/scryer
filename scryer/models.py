@@ -40,6 +40,12 @@ class Finding:
     module: str
     port: int | None = None
     evidence: str | None = None
+    exploited: bool = False          # a matched CVE is in CISA's known-exploited catalogue
+
+
+def finding_order(f: Finding) -> tuple:
+    """Exploited-in-the-wild issues first, then by severity, then by port."""
+    return (not f.exploited, -f.severity.rank, f.port or 0)
 
 
 @dataclass

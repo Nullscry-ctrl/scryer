@@ -8,7 +8,7 @@ from datetime import datetime, timezone
 from rich.progress import BarColumn, MofNCompleteColumn, Progress, SpinnerColumn, TextColumn, TimeElapsedColumn
 
 from scryer.config import ScanConfig
-from scryer.models import HostResult
+from scryer.models import HostResult, finding_order
 from scryer.modules import REGISTRY, ScanContext
 from scryer.modules.findings import consolidate
 from scryer.ratelimit import RateLimiter
@@ -46,7 +46,7 @@ class Engine:
             consolidate(host)
         except Exception as e:
             host.errors.append(f"consolidate: {e!r}")
-        host.findings.sort(key=lambda f: (-f.severity.rank, f.port or 0))
+        host.findings.sort(key=finding_order)
         return host
 
     async def run(self, targets: list[ResolvedTarget]) -> dict:

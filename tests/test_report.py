@@ -95,3 +95,20 @@ def test_html_report_of_an_app_scan_has_no_empty_authorization_rows(tmp_path):
     assert "Acme audit" in html
     for row in ("Authorized by", "Authorization window", "<div>Client</div>"):
         assert row not in html
+
+
+def test_html_report_marks_exploited_issues_and_caps_long_cve_lists(scope, scope_file, tmp_path):
+    matches = [{"id": f"CVE-2020-{i:04d}", "cvss": 5.0, "severity": "medium", "description": "d", "affected": "< 2",
+                "matched_range": "< 2", "url": "u", "kev": i == 59} for i in range(60)]
+    host = HostResult("192.0.2.10", "192.0.2.10", alive=True)
+    host.findings = [Finding("60 known CVEs in PHP 5.4.16, 1 exploited in the wild", Severity.MEDIUM, "d", "r",
+                             "cve", 80, exploited=True)]
+    host.extra = {"cve": [{"port": 80, "product": "PHP", "version": "5.4.16", "source": "banner", "status": "ok",
+                           "confidence": "medium", "matches": matches}]}
+    run = {"started": "2026-01-01T00:00:00+00:00", "finished": "2026-01-01T00:00:05+00:00", "duration_s": 5.0,
+           "hosts": [host]}
+    doc = build_document(run, scope, ScanConfig(targets=["192.0.2.10"], scope_file=str(scope_file)), [])
+    (path,) = write_reports(doc, str(tmp_path), ["html"], "r")
+    html = path.read_text(encoding="utf-8")
+    assert "Exploited in the wild" in html
+    assert html.count("CVE-2020-00") == 25 and "and 35 more" in html     # the JSON report keeps all 60

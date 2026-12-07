@@ -96,14 +96,14 @@ pre{white-space:pre-wrap;word-break:break-all;margin:4px 0 0;color:var(--mut)}
 <table><tr><th>Port</th><th>Product</th><th>Status</th><th>Potential CVEs</th></tr>
 {% for e in h.extra.cve %}<tr><td>{{ e.port }}</td><td>{{ e.product }} {{ e.version or '' }}<div class="muted">{{ e.source }}</div></td>
 <td>{% if e.status == 'ok' %}{{ e.matches|length }} match{{ 'es' if e.matches|length != 1 }}<div class="muted">confidence: {{ e.confidence }}</div>{% elif e.status == 'imprecise' %}<span class="muted">not assessed: version too imprecise</span>{% elif e.status == 'no-version' %}<span class="muted">not assessed: version unknown</span>{% endif %}</td>
-<td>{% for m in e.matches %}<div style="margin-bottom:6px"><span class="sev sev-{{ m.severity }}">{{ m.cvss or 'n/a' }}</span> <a href="{{ m.url }}" style="color:var(--acc)">{{ m.id }}</a>{% if m.kev %} <span class="hdr miss">CISA KEV</span>{% endif %} <span class="muted">affected {{ m.affected }} · matched <b>{{ m.matched_range }}</b></span>
-<div class="muted" style="font-size:12px">{{ m.description[:220] }}{% if m.description|length > 220 %}…{% endif %}</div></div>{% endfor %}</td></tr>{% endfor %}
+<td>{% for m in e.matches[:25] %}<div style="margin-bottom:6px"><span class="sev sev-{{ m.severity }}">{{ m.cvss or 'n/a' }}</span> <a href="{{ m.url }}" style="color:var(--acc)">{{ m.id }}</a>{% if m.kev %} <span class="hdr miss">Exploited in the wild (CISA KEV{% if m.kev_date %}, {{ m.kev_date }}{% endif %})</span>{% endif %}{% if m.ransomware %} <span class="hdr miss">Used by ransomware</span>{% endif %} <span class="muted">affected {{ m.affected }} · matched <b>{{ m.matched_range }}</b></span>
+<div class="muted" style="font-size:12px">{{ m.description[:220] }}{% if m.description|length > 220 %}…{% endif %}</div></div>{% endfor %}{% if e.matches|length > 25 %}<div class="muted">and {{ e.matches|length - 25 }} more in the JSON report</div>{% endif %}</td></tr>{% endfor %}
 </table></div>
 {% endif %}
 {% if h.findings %}
 <table><tr><th style="width:90px">Severity</th><th>Finding</th><th style="width:70px">Port</th></tr>
 {% for f in h.findings %}<tr><td><span class="sev sev-{{ f.severity }}">{{ f.severity }}</span></td>
-<td><b>{{ f.title }}</b><div>{{ f.description }}</div><div class="fix">Remediation: {{ f.remediation }}</div>
+<td><b>{{ f.title }}</b>{% if f.exploited %} <span class="hdr miss">Exploited in the wild</span>{% endif %}<div>{{ f.description }}</div><div class="fix">Remediation: {{ f.remediation }}</div>
 {% if f.evidence %}<pre>{{ f.evidence }}</pre>{% endif %}</td><td>{{ f.port or '' }}</td></tr>{% endfor %}
 </table>{% endif %}
 {% for e in h.errors %}<div class="err">⚠ {{ e }}</div>{% endfor %}
