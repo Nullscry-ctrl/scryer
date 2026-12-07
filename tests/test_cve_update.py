@@ -196,3 +196,17 @@ def test_cli_update_passes_products_and_reports_failure(monkeypatch):
     monkeypatch.setattr(cvedb, "update_database", fake_update)
     assert cli.main(["cve-update", "--product", "nginx", "openssh"]) == cli.EXIT_CONFIG
     assert calls == [(None, ["nginx", "openssh"])]
+
+
+def test_a_newer_bundled_dataset_backs_up_failed_products_over_an_old_user_file(tmp_path, monkeypatch):
+    bundled, user = tmp_path / "bundled.json", tmp_path / "user.json"
+    bundled.write_text(json.dumps({"generated": "2026-12-07T10:00:00+00:00",
+                                   "cves": [old("CVE-2024-6387", "openssh", "9.8p1")]}), encoding="utf-8")
+    user.write_text(json.dumps({"generated": "2025-01-01T10:00:00+00:00",
+                                "cves": [old("CVE-2016-6210", "openssh", "7.3")]}), encoding="utf-8")
+    monkeypatch.setattr(cvedb, "BUNDLED_DB", bundled)
+    monkeypatch.setattr(cvedb, "USER_DB", user)
+    fake = FakeNVD({"f5:nginx": [nvd("CVE-2024-0001", ("f5:nginx", "1.20.1"))]}, fail={"openbsd:openssh"})
+    cvedb.update_database(products=["nginx", "openssh"], fetch=fake, delay=0, log=lambda *_: None)
+    data = json.loads(user.read_text(encoding="utf-8"))
+    assert ids(data) == ["CVE-2024-0001", "CVE-2024-6387"]     # OpenSSH failed: kept from the newer bundled data

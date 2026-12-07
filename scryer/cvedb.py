@@ -392,7 +392,8 @@ def update_database(path: str | Path | None = None, products: list[str] | None =
         finally:
             last[0] = time.monotonic()
 
-    seed = out if out.is_file() else default_db_path()
+    # the data to keep for products not refreshed: the given file, or whichever default is newest
+    seed = out if path is not None and out.is_file() else default_db_path()
     previous = json.loads(seed.read_text(encoding="utf-8")).get("cves", []) if seed.is_file() else []
     try:
         kev = kev_catalog(fetch)

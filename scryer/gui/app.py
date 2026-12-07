@@ -626,7 +626,7 @@ class ScryerApp(ctk.CTk):
 
         self._services_table(section, host["services"])
         findings = sorted((f for f in host["findings"] if f["severity"] in SEVERITY_ORDER),
-                          key=lambda f: SEVERITY_ORDER.index(f["severity"]))
+                          key=lambda f: (not f.get("exploited"), SEVERITY_ORDER.index(f["severity"])))
         if findings:
             head = ctk.CTkFrame(section, fg_color="transparent")
             head.pack(fill="x", pady=(22, 2))

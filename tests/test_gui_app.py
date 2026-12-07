@@ -178,3 +178,15 @@ def test_no_data_update_while_scanning(app):
     assert app.update_button.cget("state") == "disabled"
     app.handle_event(("stopped", None))
     assert app.update_button.cget("state") == "normal"
+
+
+def test_exploited_issues_are_listed_first_in_the_app(app):
+    doc = fake_doc()
+    doc["hosts"][0]["findings"] = [
+        {"title": "Critical, not exploited", "severity": "critical", "port": 22, "description": "d", "remediation": "r"},
+        {"title": "Medium, exploited", "severity": "medium", "port": 80, "description": "d", "remediation": "r",
+         "exploited": True}]
+    doc["summary"]["findings"] = {"critical": 1, "high": 0, "medium": 1, "low": 0, "info": 0}
+    app.handle_event(("done", ScanResult(doc, [])))
+    texts = label_texts(app.results_frame)
+    assert texts.index("Medium, exploited") < texts.index("Critical, not exploited")
