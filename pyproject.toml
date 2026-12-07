@@ -20,14 +20,19 @@ classifiers = [
     "Programming Language :: Python :: 3",
     "Operating System :: OS Independent",
     "Environment :: Console",
+    "Environment :: Win32 (MS Windows)",
     "Topic :: Security",
 ]
 
 [project.optional-dependencies]
+gui = ["customtkinter>=5.2"]
 test = ["pytest>=8"]
 
 [project.scripts]
 scryer = "scryer.cli:main"
+
+[project.gui-scripts]
+scryer-app = "scryer.gui:launch"
 
 [tool.setuptools.dynamic]
 version = { attr = "scryer.__version__" }

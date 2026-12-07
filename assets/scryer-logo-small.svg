@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <title>Scryer (small icon)</title>
+  <circle cx="256" cy="256" r="236" fill="#12142b"/>
+  <path d="M72 256 Q256 60 440 256 Q256 452 72 256 Z" fill="#090a16" stroke="#ede9fe" stroke-width="36" stroke-linejoin="round"/>
+  <circle cx="256" cy="256" r="92" fill="#8b5cf6"/>
+  <circle cx="256" cy="256" r="38" fill="#090a16"/>
+  <circle cx="256" cy="256" r="236" fill="none" stroke="#8b5cf6" stroke-width="30"/>
+</svg>

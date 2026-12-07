@@ -36,9 +36,9 @@ pre{white-space:pre-wrap;word-break:break-all;margin:4px 0 0;color:var(--mut)}
 <h2>Engagement</h2>
 <div class="card meta">
 <div>Engagement</div><div>{{ doc.scope.engagement }}</div>
-<div>Client</div><div>{{ doc.scope.client }}</div>
-<div>Authorized by</div><div>{{ doc.scope.authorized_by }}{% if doc.scope.reference %} <span class="muted">(ref {{ doc.scope.reference }})</span>{% endif %}</div>
-<div>Authorization window</div><div>{{ doc.scope.valid_from or '—' }} → {{ doc.scope.valid_until or '—' }}</div>
+{% if doc.scope.client %}<div>Client</div><div>{{ doc.scope.client }}</div>{% endif %}
+{% if doc.scope.authorized_by %}<div>Authorized by</div><div>{{ doc.scope.authorized_by }}{% if doc.scope.reference %} <span class="muted">(ref {{ doc.scope.reference }})</span>{% endif %}</div>{% endif %}
+{% if doc.scope.valid_from or doc.scope.valid_until %}<div>Authorization window</div><div>{{ doc.scope.valid_from or '—' }} → {{ doc.scope.valid_until or '—' }}</div>{% endif %}
 <div>Scan window (UTC)</div><div>{{ doc.scan.started }} → {{ doc.scan.finished }} ({{ doc.scan.duration_s }}s)</div>
 <div>Ports / rate / threads</div><div>{{ doc.scan.ports_scanned }} ports · {{ doc.scan.rate_limit }} conn/s · {{ doc.scan.threads }} concurrent</div>
 </div>

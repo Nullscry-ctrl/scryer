@@ -1,8 +1,22 @@
+<p align="center"><img src="assets/scryer-logo.svg" width="140" alt="Scryer logo: an eye inside a dark orb"></p>
+
 # Scryer
 **See everything. Scryer.** — an async reconnaissance & enumeration framework for penetration testers.
 
-> ⚠ For **authorized** testing only. Scryer refuses to touch anything outside the scope file you supply,
-> and logs a timestamped authorization record before every scan.
+> ⚠ Use Scryer only on systems you are allowed to test. It scans exactly the targets you give it (the CLI also
+> enforces a scope file with exclusions) and keeps a timestamped log of every scan.
+
+## Windows app
+Download from [Releases](https://github.com/Nullscry-ctrl/scryer/releases). Each file is self-contained: no Python needed.
+
+| File | What it is |
+|---|---|
+| `Scryer.exe` | The desktop app. Double-click it, enter IP addresses, ranges or domains, and press **Start scan** (or Ctrl+Enter). You get open ports, services and every issue with a fix, and the JSON and HTML reports are saved in `Documents\Scryer\reports` |
+| `scryer-cli.exe` | The same scanner for terminals and scripts, for example `scryer-cli.exe scan -c config.yaml` |
+
+The files aren't code-signed yet, so SmartScreen may warn the first time: choose **More info**, then **Run anyway**.
+
+From source, install the extra with `pip install ".[gui]"` and open the app with `scryer gui` (or `scryer-app`).
 
 ## Install
 Requires **Python 3.10+** on Linux, macOS or Windows. No root/admin rights are needed: scans are unprivileged TCP connects.
@@ -50,6 +64,7 @@ Paths in commands and YAML can use `/` on every OS. A relative `scope_file` is r
 | Reports | `reports/scryer_<timestamp>.{json,html}`, relative to the current directory (`output.dir` in the config, or `-o`) |
 | Authorization log | `logs/authorization.log` (JSON lines), relative to the current directory |
 | Built-in wordlist and CVE dataset | inside the installed package (`scryer/data/`) |
+| Desktop app reports and scan log | `Documents\Scryer\reports\` and `Documents\Scryer\logs\scans.log` (JSON lines: when, which Windows user, which targets) |
 | Updated CVE dataset (`cve-update`) | Linux: `~/.local/share/scryer/cve/` · macOS: `~/Library/Application Support/Scryer/cve/` · Windows: `%LOCALAPPDATA%\Scryer\cve\`. It replaces the built-in dataset automatically once it exists |
 
 **Platform notes**
@@ -70,9 +85,13 @@ pytest tests/test_cve.py -v   # one area
 | `tests/test_scope.py` | allowed vs refused targets, exclusions, wildcards, CIDR expansion, authorization window, the engine re-checking scope, CLI refusal |
 | `tests/test_http_modules.py` | off-host redirects never followed, redirect cap, security headers, content discovery guard against servers that answer every path, content checks, scope |
 | `tests/test_report.py` | valid JSON, well-formed HTML, and attacker-controlled text escaped (no XSS) |
+| `tests/test_gui_session.py` | the desktop app's scan flow without a window: typed targets become the scope, form errors, port and speed choices, stopping a scan, reports and scan log written |
+| `tests/test_gui_app.py` | the window itself: form to scan request, results, activity log (skipped where there is no display) |
+| `tests/test_app_entry.py` | double-clicking the exe opens the app, while terminal commands keep working |
 
 ## Scope enforcement
-- A scope file is **mandatory**. Targets are refused unless they match `in_scope` and not `exclude`.
+- On the command line a scope file is **mandatory**. Targets are refused unless they match `in_scope` and not `exclude`.
+- In the desktop app, the targets you enter are the scope: nothing else is contacted, and nothing is asked before the scan. To enforce a client's signed-off scope with exclusions, choose the scope file under **More options**.
 - Domains: `example.com` matches exactly; `*.example.com` matches subdomains only.
 - IPs/CIDRs: listed targets are expanded and each IP is checked separately (expansions over 65,536 addresses are refused).
 - Scans are refused outside `valid_from`/`valid_until`. Scope is checked again before each host is scanned.
@@ -106,11 +125,23 @@ scryer/
   cvedb.py        offline CVE dataset, strict version matching, NVD updater
   modules/        base.py (Module ABC, registry, tcp helpers), discovery, portscan, services, web, tls, content, cve, findings
   report/         JSON + HTML (Jinja2) writers; add formats to REPORTERS
+  gui/            desktop app: session.py (scan flow, no UI), app.py (CustomTkinter window)
 ```
 **Adding a module:** subclass `Module`, set `name`, implement `async run(self, host)`, decorate it with `@register`, then add its name to `modules:` in the config. Store extra data in `host.extra` and add findings to `host.findings`.
 
+## Building the Windows exes
+In the project's venv, after `pip install -r requirements.txt pyinstaller`:
+```powershell
+$common = '--noconfirm', '--onefile', '--icon', 'scryer/data/brand/scryer.ico', '--paths', '.',
+          '--add-data', 'scryer/data:scryer/data', '--add-data', 'scryer/report/templates:scryer/report/templates',
+          '--collect-data', 'customtkinter'
+pyinstaller @common --windowed --name Scryer scryer/gui/__main__.py
+pyinstaller @common --console --name scryer-cli scryer/__main__.py
+```
+Both files land in `dist\`.
+
 ## Roadmap
-Phase 2+: subdomain enumeration · drop-in plugin loader · single-file Windows `.exe` via PyInstaller (`scryer/__main__.py` is the entry point; ship `scryer/data` and `report/templates` as data).
+Phase 2+: subdomain enumeration · drop-in plugin loader.
 
 ## License
 MIT. See [LICENSE](LICENSE). Use Scryer only against systems you are explicitly authorized to test.

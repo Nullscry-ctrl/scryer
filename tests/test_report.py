@@ -82,3 +82,16 @@ def test_html_report_is_well_formed_and_escaped(document, tmp_path):
     assert XSS not in html and "&lt;script&gt;" in html
     for needle in ("Test engagement", "CVE-2021-23017", "/x", "8.8.8.8", "192.0.2.20"):
         assert needle in html
+    assert "Authorized by" in html and "Authorization window" in html  # a scope file carries both
+
+
+def test_html_report_of_an_app_scan_has_no_empty_authorization_rows(tmp_path):
+    from scryer.gui.session import ScanRequest, prepare
+    p = prepare(ScanRequest(targets=["192.0.2.10"], engagement="Acme audit", output_dir=tmp_path))
+    run = {"started": "2026-01-01T00:00:00+00:00", "finished": "2026-01-01T00:00:05+00:00", "duration_s": 5.0,
+           "hosts": [HostResult("192.0.2.10", "192.0.2.10")]}
+    (path,) = write_reports(build_document(run, p.scope, p.config, []), str(tmp_path), ["html"], "r")
+    html = path.read_text(encoding="utf-8")
+    assert "Acme audit" in html
+    for row in ("Authorized by", "Authorization window", "<div>Client</div>"):
+        assert row not in html

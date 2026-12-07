@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <title>Scryer avatar</title>
+  <defs>
+    <clipPath id="eye"><path d="M106 256 Q256 96 406 256 Q256 416 106 256 Z"/></clipPath>
+  </defs>
+  <rect width="512" height="512" fill="#0b0d18"/>
+  <circle cx="256" cy="256" r="236" fill="#8b5cf6" fill-opacity="0.08"/>
+  <circle cx="256" cy="256" r="200" fill="#12142b"/>
+  <circle cx="256" cy="256" r="150" fill="none" stroke="#8b5cf6" stroke-opacity="0.28" stroke-width="3"/>
+  <circle cx="352" cy="140" r="8" fill="#e879f9"/>
+  <circle cx="166" cy="372" r="6" fill="#c4b5fd"/>
+  <path d="M98 198.5 A168 168 0 0 1 185 103.8" fill="none" stroke="#ffffff" stroke-opacity="0.3" stroke-width="12" stroke-linecap="round"/>
+  <path d="M106 256 Q256 96 406 256 Q256 416 106 256 Z" fill="#090a16"/>
+  <g clip-path="url(#eye)">
+    <circle cx="256" cy="256" r="68" fill="#8b5cf6"/>
+    <path d="M256 256 L256 188 A68 68 0 0 1 314.9 222 Z" fill="#c4b5fd" fill-opacity="0.55"/>
+    <line x1="256" y1="256" x2="314.9" y2="222" stroke="#f5d0fe" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="256" cy="256" r="46" fill="none" stroke="#4c1d95" stroke-width="4"/>
+    <circle cx="256" cy="256" r="24" fill="#090a16"/>
+    <circle cx="244" cy="244" r="8" fill="#ffffff"/>
+  </g>
+  <path d="M106 256 Q256 96 406 256 Q256 416 106 256 Z" fill="none" stroke="#ede9fe" stroke-width="14" stroke-linejoin="round"/>
+  <circle cx="256" cy="256" r="200" fill="none" stroke="#8b5cf6" stroke-width="16"/>
+</svg>

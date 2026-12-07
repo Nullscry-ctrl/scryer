@@ -26,6 +26,11 @@ def run_async(coro):
     return asyncio.run(coro)
 
 
+def new_event_loop() -> asyncio.AbstractEventLoop:
+    """A fresh loop for a worker thread; the selector loop on Windows, as in run_async."""
+    return asyncio.SelectorEventLoop() if IS_WINDOWS else asyncio.new_event_loop()
+
+
 def clamp_concurrency(n: int) -> int:
     return min(n, WINDOWS_MAX_CONCURRENCY) if IS_WINDOWS else n
 
@@ -48,6 +53,19 @@ def user_data_dir() -> Path:
     if IS_MACOS:
         return Path.home() / "Library" / "Application Support" / "Scryer"
     return Path(os.environ.get("XDG_DATA_HOME") or Path.home() / ".local" / "share") / "scryer"
+
+
+def user_documents_dir() -> Path:
+    """The user's Documents folder (follows OneDrive/folder redirection on Windows)."""
+    if IS_WINDOWS:
+        try:
+            import ctypes
+            buf = ctypes.create_unicode_buffer(260)
+            if ctypes.windll.shell32.SHGetFolderPathW(None, 5, None, 0, buf) == 0 and buf.value:  # CSIDL_PERSONAL
+                return Path(buf.value)
+        except (AttributeError, OSError):
+            pass
+    return Path.home() / "Documents"
 
 
 def current_user() -> str:

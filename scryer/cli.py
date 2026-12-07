@@ -12,7 +12,7 @@ from datetime import datetime
 
 from rich.console import Console
 
-from scryer.compat import clamp_concurrency, current_user, run_async, setup_console
+from scryer.compat import IS_WINDOWS, clamp_concurrency, current_user, run_async, setup_console
 from scryer.config import ConfigError, ScanConfig, parse_ports
 from scryer.engine import Engine
 from scryer.modules import REGISTRY
@@ -46,6 +46,7 @@ def build_parser() -> argparse.ArgumentParser:
 
     common(sub.add_parser("validate", help="check targets against scope (no network traffic to targets)"))
     sub.add_parser("modules", help="list available modules")
+    sub.add_parser("gui", help="open the Scryer desktop app (the same window as Scryer.exe)")
     cu = sub.add_parser("cve-update", help="refresh the offline CVE dataset from the NVD API (optional NVD_API_KEY env)")
     cu.add_argument("--add", nargs="+", default=[], metavar="CVE-ID", help="extra CVE IDs to include")
     cu.add_argument("--product", help="product key the --add IDs belong to (see cve-lookup --products)")
@@ -116,9 +117,20 @@ def _cve_cmd(args, console, log) -> int:
     return EXIT_OK
 
 
+def _open_app() -> int:
+    from scryer import gui
+    return gui.launch()
+
+
 def main(argv: list[str] | None = None) -> int:
+    argv = sys.argv[1:] if argv is None else argv
+    # Double-clicking the Windows exe passes no arguments: open the app instead of printing usage.
+    if not argv and IS_WINDOWS and getattr(sys, "frozen", False):
+        return _open_app()
     setup_console()
     args = build_parser().parse_args(argv)
+    if args.cmd == "gui":
+        return _open_app()
     console = Console(no_color=getattr(args, "no_color", False), highlight=False)
     log = Logger(console, verbose=getattr(args, "verbose", False))
     banner(console)
