@@ -13,9 +13,9 @@ PORT_NAMES = {
     143: "imap", 389: "ldap", 443: "https", 445: "smb", 465: "smtps", 587: "smtp",
     631: "ipp", 636: "ldaps", 993: "imaps", 995: "pop3s", 1433: "mssql", 1521: "oracle",
     2049: "nfs", 2375: "docker", 3000: "http", 3306: "mysql", 3389: "rdp", 5000: "http",
-    5432: "postgresql", 5900: "vnc", 5985: "winrm", 6379: "redis", 8000: "http",
-    8008: "http", 8080: "http-proxy", 8443: "https", 8888: "http", 9000: "http",
-    9200: "elasticsearch", 11211: "memcached", 27017: "mongodb",
+    5432: "postgresql", 5601: "http", 5900: "vnc", 5984: "http", 5985: "winrm", 6379: "redis",
+    8000: "http", 8008: "http", 8080: "http-proxy", 8090: "http", 8443: "https", 8888: "http",
+    9000: "http", 9200: "elasticsearch", 10000: "http", 11211: "memcached", 27017: "mongodb",
 }
 
 

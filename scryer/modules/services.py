@@ -13,7 +13,7 @@ from scryer.models import HostResult, Service
 from scryer.modules.base import Module, close_writer, register, tcp_connect
 
 TLS_PORTS = {443, 465, 636, 993, 995, 8443, 9443}
-HTTP_PORTS = {80, 81, 3000, 5000, 5985, 8000, 8008, 8080, 8443, 8888, 9000, 9200, 443, 9443}
+HTTP_PORTS = {80, 81, 3000, 5000, 5601, 5984, 5985, 8000, 8008, 8080, 8090, 8443, 8888, 9000, 9200, 443, 9443, 10000}
 
 _SSL = ssl.create_default_context()
 _SSL.check_hostname = False
@@ -43,7 +43,7 @@ def fingerprint(svc: Service, data: bytes) -> None:
             svc.name = "winrm"
     elif data[:1] == b"\xff":
         svc.name = "telnet"
-    elif first.startswith("220") and re.search(r"ftp", first, re.I):
+    elif first.startswith("220") and re.search(r"ftp|filezilla", first, re.I):
         svc.name = "ftp"
         if m := re.search(r"(vsFTPd|ProFTPD|Pure-FTPd|FileZilla Server|Microsoft FTP Service)[ /]*([\d.]+\w*)?", first, re.I):
             svc.product, svc.version = m.group(1), m.group(2)
