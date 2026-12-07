@@ -1,0 +1,22 @@
+# Scryer scope file - ONLY targets matching in_scope (and not in exclude) are ever scanned.
+authorization:
+  engagement: "ACME External Pentest Q4"
+  client: "ACME Corp"
+  authorized_by: "Jane Doe, CISO"
+  reference: "SOW-2026-042"        # contract / ticket ID
+  valid_from: 2026-12-01
+  valid_until: 2026-12-31          # scans refused outside this window
+
+in_scope:
+  domains:
+    - example.com                  # exact match
+    - "*.example.com"              # subdomains only
+  ips:
+    - 192.0.2.0/24
+    - 198.51.100.10
+
+exclude:
+  domains:
+    - prod-db.example.com
+  ips:
+    - 192.0.2.1

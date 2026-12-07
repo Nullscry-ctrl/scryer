@@ -1,0 +1,50 @@
+# --- Python / tooling ---
+.venv/
+venv/
+.venv*/
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+*.spec
+.pytest_cache/
+.coverage
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+
+# --- Scan output & audit trail (client data: never commit) ---
+reports/
+logs/
+authorization.log
+*.log
+
+# --- Local engagement files: only the *.example.yaml templates are shared ---
+scope*.yaml
+config*.yaml
+!scope.example.yaml
+!config.example.yaml
+
+# --- Secrets & keys ---
+.env
+.env.*
+*.key
+*.pem
+*.p12
+*.pfx
+secrets.*
+*credentials*
+nvd_api_key*
+
+# --- Local data (e.g. a CVE dataset copy updated with `cve-update --db`, custom wordlists) ---
+local/
+*.local.*
+cves.local.json
+
+# --- OS / editor ---
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp

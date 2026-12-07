@@ -1,0 +1,36 @@
+scope_file: scope.example.yaml
+
+targets:
+  - example.com
+  - 192.0.2.0/28
+
+scan:
+  ports: top                # 'top' | 'all' | "22,80,443,8000-8100" | [22, 80]
+  rate_limit: 200           # max new connections per second (global)
+  threads: 100              # max concurrent connections
+  timeout: 1.5              # seconds per connection attempt
+  retries: 0                # extra attempts for filtered ports
+  host_discovery: true      # false = treat every host as up
+  service_detection: true
+
+modules: [discovery, portscan, services, web, tls, content, cve, findings]   # pipeline order (Phase 2+ modules plug in here)
+
+web:
+  user_agent: "Scryer/0.1"
+  max_body_kb: 512          # cap on downloaded page size
+  max_redirects: 3          # only same-host, in-scope redirects are followed
+
+content:
+  wordlist: null            # null = built-in scryer/data/wordlists/common.txt, or a path to your own
+  status_codes: [200, 204, 301, 302, 307, 308, 401, 403]   # statuses worth keeping
+  max_paths: 500            # cap on wordlist entries per service
+  max_body_kb: 64           # bytes read per response (for signature checks)
+
+cve:
+  database: null            # null = built-in scryer/data/cve/cves.json (update: python -m scryer cve-update)
+  min_cvss: 0.0             # ignore matches below this CVSS base score
+  flag_backported: true     # still report matches on distro builds (e.g. "Ubuntu"), labelled low confidence
+
+output:
+  dir: reports
+  formats: [json, html]

@@ -1,0 +1,3800 @@
+{
+ "generated": "2026-12-07T11:32:26+00:00",
+ "source": "NVD CVE API 2.0 (curated CVE IDs; ranges from NVD CPE configurations)",
+ "products": {
+  "openssh": {
+   "name": "OpenSSH",
+   "cpes": [
+    "openbsd:openssh"
+   ]
+  },
+  "nginx": {
+   "name": "nginx",
+   "cpes": [
+    "f5:nginx",
+    "nginx:nginx",
+    "igor_sysoev:nginx"
+   ]
+  },
+  "apache_httpd": {
+   "name": "Apache HTTP Server",
+   "cpes": [
+    "apache:http_server"
+   ]
+  },
+  "vsftpd": {
+   "name": "vsftpd",
+   "cpes": [
+    "vsftpd_project:vsftpd",
+    "beasts:vsftpd"
+   ]
+  },
+  "proftpd": {
+   "name": "ProFTPD",
+   "cpes": [
+    "proftpd:proftpd",
+    "proftpd_project:proftpd"
+   ]
+  },
+  "php": {
+   "name": "PHP",
+   "cpes": [
+    "php:php"
+   ]
+  },
+  "wordpress": {
+   "name": "WordPress",
+   "cpes": [
+    "wordpress:wordpress"
+   ]
+  },
+  "drupal": {
+   "name": "Drupal",
+   "cpes": [
+    "drupal:drupal"
+   ]
+  },
+  "joomla": {
+   "name": "Joomla!",
+   "cpes": [
+    "joomla:joomla!"
+   ]
+  },
+  "jquery": {
+   "name": "jQuery",
+   "cpes": [
+    "jquery:jquery"
+   ]
+  },
+  "bootstrap": {
+   "name": "Bootstrap",
+   "cpes": [
+    "getbootstrap:bootstrap"
+   ]
+  },
+  "mysql": {
+   "name": "MySQL",
+   "cpes": [
+    "oracle:mysql",
+    "mysql:mysql"
+   ]
+  },
+  "mariadb": {
+   "name": "MariaDB",
+   "cpes": [
+    "mariadb:mariadb"
+   ]
+  },
+  "exim": {
+   "name": "Exim",
+   "cpes": [
+    "exim:exim"
+   ]
+  },
+  "memcached": {
+   "name": "memcached",
+   "cpes": [
+    "memcached:memcached"
+   ]
+  },
+  "redis": {
+   "name": "Redis",
+   "cpes": [
+    "redis:redis",
+    "redislabs:redis"
+   ]
+  },
+  "werkzeug": {
+   "name": "Werkzeug",
+   "cpes": [
+    "palletsprojects:werkzeug"
+   ]
+  },
+  "gunicorn": {
+   "name": "Gunicorn",
+   "cpes": [
+    "gunicorn:gunicorn"
+   ]
+  },
+  "express": {
+   "name": "Express",
+   "cpes": [
+    "expressjs:express",
+    "openjsf:express"
+   ]
+  },
+  "nextjs": {
+   "name": "Next.js",
+   "cpes": [
+    "vercel:next.js"
+   ]
+  },
+  "jetty": {
+   "name": "Eclipse Jetty",
+   "cpes": [
+    "eclipse:jetty"
+   ]
+  },
+  "openresty": {
+   "name": "OpenResty",
+   "cpes": [
+    "openresty:openresty"
+   ]
+  }
+ },
+ "cves": [
+  {
+   "id": "CVE-2011-2523",
+   "published": "2019-11-27",
+   "cvss": {
+    "version": "3.1",
+    "score": 9.8,
+    "severity": "CRITICAL",
+    "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+   },
+   "description": "vsftpd 2.3.4 downloaded between 20110630 and 20110703 contains a backdoor which opens a shell on port 6200/tcp.",
+   "cwe": [
+    "CWE-78"
+   ],
+   "kev": false,
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2011-2523",
+   "affects": {
+    "vsftpd": [
+     {
+      "exact": "2.3.4",
+      "cpe": "vsftpd_project:vsftpd"
+     }
+    ]
+   }
+  },
+  {
+   "id": "CVE-2012-2122",
+   "published": "2012-06-26",
+   "cvss": {
+    "version": "2.0",
+    "score": 5.1,
+    "severity": "MEDIUM",
+    "vector": "AV:N/AC:H/Au:N/C:P/I:P/A:P"
+   },
+   "description": "sql/password.c in Oracle MySQL 5.1.x before 5.1.63, 5.5.x before 5.5.24, and 5.6.x before 5.6.6, and MariaDB 5.1.x before 5.1.62, 5.2.x before 5.2.12, 5.3.x before 5.3.6, and 5.5.x before 5.5.23, when running in certain environments with certain implementations of the memcmp function, allows remote attackers to bypass authentication by repeatedly authenticating with the same incorrect password, which eventually causes a token comparison to succeed due to an improperly-checked return value.",
+   "cwe": [
+    "CWE-287"
+   ],
+   "kev": false,
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2012-2122",
+   "affects": {
+    "mysql": [
+     {
+      "exact": "5.1.51",
+      "cpe": "oracle:mysql"
+     },
+     {
+      "exact": "5.1.52",
+      "cpe": "oracle:mysql"
+     },
+     {
+      "exact": "5.1.52sp1",
+      "cpe": "oracle:mysql"
+     },
+     {
+      "exact": "5.1.53",
+      "cpe": "oracle:mysql"
+     },
+     {
+      "exact": "5.1.54",
+      "cpe": "oracle:mysql"
+     },
+     {
+      "exact": "5.1.55",
+      "cpe": "oracle:mysql"
+     },
+     {
+      "exact": "5.1.56",
+      "cpe": "oracle:mysql"
+     },
+     {
+      "exact": "5.1.57",
+      "cpe": "oracle:mysql"
+     },
+     {
+      "exact": "5.1.58",
+      "cpe": "oracle:mysql"
+     },
+     {
+      "exact": "5.1.59",
+      "cpe": "oracle:mysql"
+     },
+     {
+      "exact": "5.1.60",
+      "cpe": "oracle:mysql"
+     },
+     {
+      "exact": "5.1.61",
+      "cpe": "oracle:mysql"
+     },
+     {
+      "exact": "5.5.10",
+      "cpe": "oracle:mysql"
+     },
+     {
+      "exact": "5.5.11",
+      "cpe": "oracle:mysql"
+     },
+     {
+      "exact": "5.5.12",
+      "cpe": "oracle:mysql"
+     },
+     {
+      "exact": "5.5.13",
+      "cpe": "oracle:mysql"
+     },
+     {
+      "exact": "5.5.14",
+      "cpe": "oracle:mysql"
+     },
+     {
+      "exact": "5.5.15",
+      "cpe": "oracle:mysql"
+     },
+     {
+      "exact": "5.5.16",
+      "cpe": "oracle:mysql"
+     },
+     {
+      "exact": "5.5.17",
+      "cpe": "oracle:mysql"
+     },
+     {
+      "exact": "5.5.18",
+      "cpe": "oracle:mysql"
+     },
+     {
+      "exact": "5.5.19",
+      "cpe": "oracle:mysql"
+     },
+     {
+      "exact": "5.5.20",
+      "cpe": "oracle:mysql"
+     },
+     {
+      "exact": "5.5.21",
+      "cpe": "oracle:mysql"
+     },
+     {
+      "exact": "5.6.2",
+      "cpe": "oracle:mysql"
+     },
+     {
+      "exact": "5.6.3",
+      "cpe": "oracle:mysql"
+     },
+     {
+      "exact": "5.6.4",
+      "cpe": "oracle:mysql"
+     },
+     {
+      "exact": "5.6.5",
+      "cpe": "oracle:mysql"
+     }
+    ],
+    "mariadb": [
+     {
+      "exact": "5.1.41",
+      "cpe": "mariadb:mariadb"
+     },
+     {
+      "exact": "5.1.42",
+      "cpe": "mariadb:mariadb"
+     },
+     {
+      "exact": "5.1.44",
+      "cpe": "mariadb:mariadb"
+     },
+     {
+      "exact": "5.1.47",
+      "cpe": "mariadb:mariadb"
+     },
+     {
+      "exact": "5.1.49",
+      "cpe": "mariadb:mariadb"
+     },
+     {
+      "exact": "5.1.50",
+      "cpe": "mariadb:mariadb"
+     },
+     {
+      "exact": "5.1.51",
+      "cpe": "mariadb:mariadb"
+     },
+     {
+      "exact": "5.1.53",
+      "cpe": "mariadb:mariadb"
+     },
+     {
+      "exact": "5.1.55",
+      "cpe": "mariadb:mariadb"
+     },
+     {
+      "exact": "5.1.60",
+      "cpe": "mariadb:mariadb"
+     },
+     {
+      "exact": "5.1.61",
+      "cpe": "mariadb:mariadb"
+     },
+     {
+      "exact": "5.2.0",
+      "cpe": "mariadb:mariadb"
+     },
+     {
+      "exact": "5.2.1",
+      "cpe": "mariadb:mariadb"
+     },
+     {
+      "exact": "5.2.2",
+      "cpe": "mariadb:mariadb"
+     },
+     {
+      "exact": "5.2.3",
+      "cpe": "mariadb:mariadb"
+     },
+     {
+      "exact": "5.2.4",
+      "cpe": "mariadb:mariadb"
+     },
+     {
+      "exact": "5.2.5",
+      "cpe": "mariadb:mariadb"
+     },
+     {
+      "exact": "5.2.6",
+      "cpe": "mariadb:mariadb"
+     },
+     {
+      "exact": "5.2.7",
+      "cpe": "mariadb:mariadb"
+     },
+     {
+      "exact": "5.2.8",
+      "cpe": "mariadb:mariadb"
+     },
+     {
+      "exact": "5.2.9",
+      "cpe": "mariadb:mariadb"
+     },
+     {
+      "exact": "5.2.10",
+      "cpe": "mariadb:mariadb"
+     },
+     {
+      "exact": "5.2.11",
+      "cpe": "mariadb:mariadb"
+     },
+     {
+      "exact": "5.3.0",
+      "cpe": "mariadb:mariadb"
+     },
+     {
+      "exact": "5.3.1",
+      "cpe": "mariadb:mariadb"
+     },
+     {
+      "exact": "5.3.2",
+      "cpe": "mariadb:mariadb"
+     },
+     {
+      "exact": "5.3.3",
+      "cpe": "mariadb:mariadb"
+     },
+     {
+      "exact": "5.3.4",
+      "cpe": "mariadb:mariadb"
+     },
+     {
+      "exact": "5.3.5",
+      "cpe": "mariadb:mariadb"
+     },
+     {
+      "exact": "5.3.6",
+      "cpe": "mariadb:mariadb"
+     },
+     {
+      "exact": "5.5.20",
+      "cpe": "mariadb:mariadb"
+     },
+     {
+      "exact": "5.5.21",
+      "cpe": "mariadb:mariadb"
+     },
+     {
+      "exact": "5.5.22",
+      "cpe": "mariadb:mariadb"
+     }
+    ]
+   }
+  },
+  {
+   "id": "CVE-2013-2028",
+   "published": "2013-07-20",
+   "cvss": {
+    "version": "2.0",
+    "score": 7.5,
+    "severity": "HIGH",
+    "vector": "AV:N/AC:L/Au:N/C:P/I:P/A:P"
+   },
+   "description": "The ngx_http_parse_chunked function in http/ngx_http_parse.c in nginx 1.3.9 through 1.4.0 allows remote attackers to cause a denial of service (crash) and execute arbitrary code via a chunked Transfer-Encoding request with a large chunk size, which triggers an integer signedness error and a stack-based buffer overflow.",
+   "cwe": [
+    "CWE-787"
+   ],
+   "kev": false,
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2013-2028",
+   "affects": {
+    "nginx": [
+     {
+      "start_incl": "1.3.9",
+      "end_incl": "1.4.0",
+      "cpe": "f5:nginx"
+     }
+    ]
+   }
+  },
+  {
+   "id": "CVE-2014-3704",
+   "published": "2014-10-16",
+   "cvss": {
+    "version": "2.0",
+    "score": 7.5,
+    "severity": "HIGH",
+    "vector": "AV:N/AC:L/Au:N/C:P/I:P/A:P"
+   },
+   "description": "The expandArguments function in the database abstraction API in Drupal core 7.x before 7.32 does not properly construct prepared statements, which allows remote attackers to conduct SQL injection attacks via an array containing crafted keys.",
+   "cwe": [
+    "CWE-89"
+   ],
+   "kev": false,
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2014-3704",
+   "affects": {
+    "drupal": [
+     {
+      "start_incl": "7.0",
+      "end_excl": "7.32",
+      "cpe": "drupal:drupal"
+     }
+    ]
+   }
+  },
+  {
+   "id": "CVE-2015-1419",
+   "published": "2015-01-28",
+   "cvss": {
+    "version": "2.0",
+    "score": 5.0,
+    "severity": "MEDIUM",
+    "vector": "AV:N/AC:L/Au:N/C:N/I:P/A:N"
+   },
+   "description": "Unspecified vulnerability in vsftpd 3.0.2 and earlier allows remote attackers to bypass access restrictions via unknown vectors, related to deny_file parsing.",
+   "cwe": [],
+   "kev": false,
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2015-1419",
+   "affects": {
+    "vsftpd": [
+     {
+      "end_incl": "3.0.2",
+      "cpe": "vsftpd_project:vsftpd"
+     }
+    ]
+   }
+  },
+  {
+   "id": "CVE-2015-3306",
+   "published": "2015-05-18",
+   "cvss": {
+    "version": "3.1",
+    "score": 10.0,
+    "severity": "CRITICAL",
+    "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H"
+   },
+   "description": "The mod_copy module in ProFTPD 1.3.5 allows remote attackers to read and write to arbitrary files via the site cpfr and site cpto commands.",
+   "cwe": [
+    "CWE-284"
+   ],
+   "kev": true,
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2015-3306",
+   "affects": {
+    "proftpd": [
+     {
+      "exact": "1.3.5",
+      "cpe": "proftpd:proftpd"
+     }
+    ]
+   }
+  },
+  {
+   "id": "CVE-2015-8562",
+   "published": "2015-12-16",
+   "cvss": {
+    "version": "2.0",
+    "score": 7.5,
+    "severity": "HIGH",
+    "vector": "AV:N/AC:L/Au:N/C:P/I:P/A:P"
+   },
+   "description": "Joomla! 1.5.x, 2.x, and 3.x before 3.4.6 allow remote attackers to conduct PHP object injection attacks and execute arbitrary PHP code via the HTTP User-Agent header, as exploited in the wild in December 2015.",
+   "cwe": [
+    "CWE-20"
+   ],
+   "kev": false,
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2015-8562",
+   "affects": {
+    "joomla": [
+     {
+      "exact": "1.5.0",
+      "cpe": "joomla:joomla!"
+     },
+     {
+      "exact": "1.5.1",
+      "cpe": "joomla:joomla!"
+     },
+     {
+      "exact": "1.5.2",
+      "cpe": "joomla:joomla!"
+     },
+     {
+      "exact": "1.5.3",
+      "cpe": "joomla:joomla!"
+     },
+     {
+      "exact": "1.5.4",
+      "cpe": "joomla:joomla!"
+     },
+     {
+      "exact": "1.5.6",
+      "cpe": "joomla:joomla!"
+     },
+     {
+      "exact": "1.5.7",
+      "cpe": "joomla:joomla!"
+     },
+     {
+      "exact": "1.5.8",
+      "cpe": "joomla:joomla!"
+     },
+     {
+      "exact": "1.5.9",
+      "cpe": "joomla:joomla!"
+     },
+     {
+      "exact": "1.5.10",
+      "cpe": "joomla:joomla!"
+     },
+     {
+      "exact": "1.5.11",
+      "cpe": "joomla:joomla!"
+     },
+     {
+      "exact": "1.5.12",
+      "cpe": "joomla:joomla!"
+     },
+     {
+      "exact": "1.5.13",
+      "cpe": "joomla:joomla!"
+     },
+     {
+      "exact": "1.5.14",
+      "cpe": "joomla:joomla!"
+     },
+     {
+      "exact": "1.5.15",
+      "cpe": "joomla:joomla!"
+     },
+     {
+      "exact": "1.5.16",
+      "cpe": "joomla:joomla!"
+     },
+     {
+      "exact": "1.5.17",
+      "cpe": "joomla:joomla!"
+     },
+     {
+      "exact": "1.5.18",
+      "cpe": "joomla:joomla!"
+     },
+     {
+      "exact": "1.5.19",
+      "cpe": "joomla:joomla!"
+     },
+     {
+      "exact": "1.5.20",
+      "cpe": "joomla:joomla!"
+     },
+     {
+      "exact": "1.5.21",
+      "cpe": "joomla:joomla!"
+     },
+     {
+      "exact": "1.5.22",
+      "cpe": "joomla:joomla!"
+     },
+     {
+      "exact": "1.5.23",
+      "cpe": "joomla:joomla!"
+     },
+     {
+      "exact": "1.5.24",
+      "cpe": "joomla:joomla!"
+     },
+     {
+      "exact": "1.5.25",
+      "cpe": "joomla:joomla!"
+     },
+     {
+      "exact": "1.5.26",
+      "cpe": "joomla:joomla!"
+     },
+     {
+      "exact": "1.6.0",
+      "cpe": "joomla:joomla!"
+     },
+     {
+      "exact": "1.6.1",
+      "cpe": "joomla:joomla!"
+     },
+     {
+      "exact": "1.6.2",
+      "cpe": "joomla:joomla!"
+     },
+     {
+      "exact": "1.6.3",
+      "cpe": "joomla:joomla!"
+     },
+     {
+      "exact": "1.6.4",
+      "cpe": "joomla:joomla!"
+     },
+     {
+      "exact": "1.6.5",
+      "cpe": "joomla:joomla!"
+     },
+     {
+      "exact": "1.6.6",
+      "cpe": "joomla:joomla!"
+     },
+     {
+      "exact": "1.7.0",
+      "cpe": "joomla:joomla!"
+     },
+     {
+      "exact": "1.7.1",
+      "cpe": "joomla:joomla!"
+     },
+     {
+      "exact": "1.7.2",
+      "cpe": "joomla:joomla!"
+     },
+     {
+      "exact": "1.7.3",
+      "cpe": "joomla:joomla!"
+     },
+     {
+      "exact": "1.7.4",
+      "cpe": "joomla:joomla!"
+     },
+     {
+      "exact": "1.7.5",
+      "cpe": "joomla:joomla!"
+     },
+     {
+      "exact": "2.5.0",
+      "cpe": "joomla:joomla!"
+     },
+     {
+      "exact": "2.5.1",
+      "cpe": "joomla:joomla!"
+     },
+     {
+      "exact": "2.5.2",
+      "cpe": "joomla:joomla!"
+     },
+     {
+      "exact": "2.5.3",
+      "cpe": "joomla:joomla!"
+     },
+     {
+      "exact": "2.5.4",
+      "cpe": "joomla:joomla!"
+     },
+     {
+      "exact": "2.5.5",
+      "cpe": "joomla:joomla!"
+     },
+     {
+      "exact": "2.5.6",
+      "cpe": "joomla:joomla!"
+     },
+     {
+      "exact": "2.5.7",
+      "cpe": "joomla:joomla!"
+     },
+     {
+      "exact": "2.5.8",
+      "cpe": "joomla:joomla!"
+     },
+     {
+      "exact": "2.5.9",
+      "cpe": "joomla:joomla!"
+     },
+     {
+      "exact": "2.5.10",
+      "cpe": "joomla:joomla!"
+     },
+     {
+      "exact": "2.5.11",
+      "cpe": "joomla:joomla!"
+     },
+     {
+      "exact": "2.5.12",
+      "cpe": "joomla:joomla!"
+     },
+     {
+      "exact": "2.5.13",
+      "cpe": "joomla:joomla!"
+     },
+     {
+      "exact": "2.5.14",
+      "cpe": "joomla:joomla!"
+     },
+     {
+      "exact": "2.5.15",
+      "cpe": "joomla:joomla!"
+     },
+     {
+      "exact": "2.5.16",
+      "cpe": "joomla:joomla!"
+     },
+     {
+      "exact": "2.5.17",
+      "cpe": "joomla:joomla!"
+     },
+     {
+      "exact": "2.5.18",
+      "cpe": "joomla:joomla!"
+     },
+     {
+      "exact": "2.5.19",
+      "cpe": "joomla:joomla!"
+     },
+     {
+      "exact": "2.5.20",
+      "cpe": "joomla:joomla!"
+     },
+     {
+      "exact": "2.5.21",
+      "cpe": "joomla:joomla!"
+     },
+     {
+      "exact": "2.5.22",
+      "cpe": "joomla:joomla!"
+     },
+     {
+      "exact": "2.5.23",
+      "cpe": "joomla:joomla!"
+     },
+     {
+      "exact": "2.5.24",
+      "cpe": "joomla:joomla!"
+     },
+     {
+      "exact": "2.5.25",
+      "cpe": "joomla:joomla!"
+     },
+     {
+      "exact": "2.5.26",
+      "cpe": "joomla:joomla!"
+     },
+     {
+      "exact": "2.5.27",
+      "cpe": "joomla:joomla!"
+     },
+     {
+      "exact": "2.5.28",
+      "cpe": "joomla:joomla!"
+     },
+     {
+      "exact": "3.0.0",
+      "cpe": "joomla:joomla!"
+     },
+     {
+      "exact": "3.0.1",
+      "cpe": "joomla:joomla!"
+     },
+     {
+      "exact": "3.0.2",
+      "cpe": "joomla:joomla!"
+     },
+     {
+      "exact": "3.0.3",
+      "cpe": "joomla:joomla!"
+     },
+     {
+      "exact": "3.1.0",
+      "cpe": "joomla:joomla!"
+     },
+     {
+      "exact": "3.1.1",
+      "cpe": "joomla:joomla!"
+     },
+     {
+      "exact": "3.1.2",
+      "cpe": "joomla:joomla!"
+     },
+     {
+      "exact": "3.1.3",
+      "cpe": "joomla:joomla!"
+     },
+     {
+      "exact": "3.1.4",
+      "cpe": "joomla:joomla!"
+     },
+     {
+      "exact": "3.1.5",
+      "cpe": "joomla:joomla!"
+     },
+     {
+      "exact": "3.1.6",
+      "cpe": "joomla:joomla!"
+     },
+     {
+      "exact": "3.2.0",
+      "cpe": "joomla:joomla!"
+     },
+     {
+      "exact": "3.2.1",
+      "cpe": "joomla:joomla!"
+     },
+     {
+      "exact": "3.2.2",
+      "cpe": "joomla:joomla!"
+     },
+     {
+      "exact": "3.2.3",
+      "cpe": "joomla:joomla!"
+     },
+     {
+      "exact": "3.2.4",
+      "cpe": "joomla:joomla!"
+     },
+     {
+      "exact": "3.3.0",
+      "cpe": "joomla:joomla!"
+     },
+     {
+      "exact": "3.3.1",
+      "cpe": "joomla:joomla!"
+     },
+     {
+      "exact": "3.3.2",
+      "cpe": "joomla:joomla!"
+     },
+     {
+      "exact": "3.3.3",
+      "cpe": "joomla:joomla!"
+     },
+     {
+      "exact": "3.3.4",
+      "cpe": "joomla:joomla!"
+     },
+     {
+      "exact": "3.4.0",
+      "cpe": "joomla:joomla!"
+     },
+     {
+      "exact": "3.4.1",
+      "cpe": "joomla:joomla!"
+     },
+     {
+      "exact": "3.4.2",
+      "cpe": "joomla:joomla!"
+     },
+     {
+      "exact": "3.4.3",
+      "cpe": "joomla:joomla!"
+     },
+     {
+      "exact": "3.4.4",
+      "cpe": "joomla:joomla!"
+     },
+     {
+      "exact": "3.4.5",
+      "cpe": "joomla:joomla!"
+     }
+    ]
+   }
+  },
+  {
+   "id": "CVE-2015-9251",
+   "published": "2018-01-18",
+   "cvss": {
+    "version": "3.0",
+    "score": 6.1,
+    "severity": "MEDIUM",
+    "vector": "CVSS:3.0/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N"
+   },
+   "description": "jQuery before 3.0.0 is vulnerable to Cross-site Scripting (XSS) attacks when a cross-domain Ajax request is performed without the dataType option, causing text/javascript responses to be executed.",
+   "cwe": [
+    "CWE-79"
+   ],
+   "kev": false,
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2015-9251",
+   "affects": {
+    "jquery": [
+     {
+      "end_excl": "3.0.0",
+      "cpe": "jquery:jquery"
+     }
+    ]
+   }
+  },
+  {
+   "id": "CVE-2016-0777",
+   "published": "2016-01-14",
+   "cvss": {
+    "version": "3.1",
+    "score": 6.5,
+    "severity": "MEDIUM",
+    "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:N"
+   },
+   "description": "The resend_bytes function in roaming_common.c in the client in OpenSSH 5.x, 6.x, and 7.x before 7.1p2 allows remote servers to obtain sensitive information from process memory by requesting transmission of an entire buffer, as demonstrated by reading a private key.",
+   "cwe": [
+    "CWE-200"
+   ],
+   "kev": false,
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2016-0777",
+   "affects": {
+    "openssh": [
+     {
+      "exact": "5.0",
+      "cpe": "openbsd:openssh"
+     },
+     {
+      "exact": "5.0p1",
+      "cpe": "openbsd:openssh"
+     },
+     {
+      "exact": "5.1",
+      "cpe": "openbsd:openssh"
+     },
+     {
+      "exact": "5.1p1",
+      "cpe": "openbsd:openssh"
+     },
+     {
+      "exact": "5.2",
+      "cpe": "openbsd:openssh"
+     },
+     {
+      "exact": "5.2p1",
+      "cpe": "openbsd:openssh"
+     },
+     {
+      "exact": "5.3",
+      "cpe": "openbsd:openssh"
+     },
+     {
+      "exact": "5.3p1",
+      "cpe": "openbsd:openssh"
+     },
+     {
+      "exact": "5.4",
+      "cpe": "openbsd:openssh"
+     },
+     {
+      "exact": "5.4p1",
+      "cpe": "openbsd:openssh"
+     },
+     {
+      "exact": "5.5",
+      "cpe": "openbsd:openssh"
+     },
+     {
+      "exact": "5.5p1",
+      "cpe": "openbsd:openssh"
+     },
+     {
+      "exact": "5.6",
+      "cpe": "openbsd:openssh"
+     },
+     {
+      "exact": "5.6p1",
+      "cpe": "openbsd:openssh"
+     },
+     {
+      "exact": "5.7",
+      "cpe": "openbsd:openssh"
+     },
+     {
+      "exact": "5.7p1",
+      "cpe": "openbsd:openssh"
+     },
+     {
+      "exact": "5.8",
+      "cpe": "openbsd:openssh"
+     },
+     {
+      "exact": "5.8p1",
+      "cpe": "openbsd:openssh"
+     },
+     {
+      "exact": "5.9",
+      "cpe": "openbsd:openssh"
+     },
+     {
+      "exact": "5.9p1",
+      "cpe": "openbsd:openssh"
+     },
+     {
+      "exact": "6.0",
+      "cpe": "openbsd:openssh"
+     },
+     {
+      "exact": "6.0p1",
+      "cpe": "openbsd:openssh"
+     },
+     {
+      "exact": "6.1",
+      "cpe": "openbsd:openssh"
+     },
+     {
+      "exact": "6.1p1",
+      "cpe": "openbsd:openssh"
+     },
+     {
+      "exact": "6.2",
+      "cpe": "openbsd:openssh"
+     },
+     {
+      "exact": "6.2p1",
+      "cpe": "openbsd:openssh"
+     },
+     {
+      "exact": "6.2p2",
+      "cpe": "openbsd:openssh"
+     },
+     {
+      "exact": "6.3",
+      "cpe": "openbsd:openssh"
+     },
+     {
+      "exact": "6.3p1",
+      "cpe": "openbsd:openssh"
+     },
+     {
+      "exact": "6.4",
+      "cpe": "openbsd:openssh"
+     },
+     {
+      "exact": "6.4p1",
+      "cpe": "openbsd:openssh"
+     },
+     {
+      "exact": "6.5",
+      "cpe": "openbsd:openssh"
+     },
+     {
+      "exact": "6.5p1",
+      "cpe": "openbsd:openssh"
+     },
+     {
+      "exact": "6.6",
+      "cpe": "openbsd:openssh"
+     },
+     {
+      "exact": "6.6p1",
+      "cpe": "openbsd:openssh"
+     },
+     {
+      "exact": "6.7",
+      "cpe": "openbsd:openssh"
+     },
+     {
+      "exact": "6.7p1",
+      "cpe": "openbsd:openssh"
+     },
+     {
+      "exact": "6.8",
+      "cpe": "openbsd:openssh"
+     },
+     {
+      "exact": "6.8p1",
+      "cpe": "openbsd:openssh"
+     },
+     {
+      "exact": "6.9",
+      "cpe": "openbsd:openssh"
+     },
+     {
+      "exact": "6.9p1",
+      "cpe": "openbsd:openssh"
+     },
+     {
+      "exact": "7.0",
+      "cpe": "openbsd:openssh"
+     },
+     {
+      "exact": "7.0p1",
+      "cpe": "openbsd:openssh"
+     },
+     {
+      "exact": "7.1",
+      "cpe": "openbsd:openssh"
+     },
+     {
+      "exact": "7.1p1",
+      "cpe": "openbsd:openssh"
+     }
+    ]
+   }
+  },
+  {
+   "id": "CVE-2016-6210",
+   "published": "2017-02-13",
+   "cvss": {
+    "version": "3.1",
+    "score": 5.9,
+    "severity": "MEDIUM",
+    "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:N/A:N"
+   },
+   "description": "sshd in OpenSSH before 7.3, when SHA256 or SHA512 are used for user password hashing, uses BLOWFISH hashing on a static password when the username does not exist, which allows remote attackers to enumerate users by leveraging the timing difference between responses when a large password is provided.",
+   "cwe": [
+    "CWE-200"
+   ],
+   "kev": false,
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2016-6210",
+   "affects": {
+    "openssh": [
+     {
+      "end_incl": "7.2",
+      "cpe": "openbsd:openssh"
+     }
+    ]
+   }
+  },
+  {
+   "id": "CVE-2016-6662",
+   "published": "2016-09-20",
+   "cvss": {
+    "version": "3.0",
+    "score": 9.8,
+    "severity": "CRITICAL",
+    "vector": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+   },
+   "description": "Oracle MySQL through 5.5.52, 5.6.x through 5.6.33, and 5.7.x through 5.7.15; MariaDB before 5.5.51, 10.0.x before 10.0.27, and 10.1.x before 10.1.17; and Percona Server before 5.5.51-38.1, 5.6.x before 5.6.32-78.0, and 5.7.x before 5.7.14-7 allow local users to create arbitrary configurations and bypass certain protection mechanisms by setting general_log_file to a my.cnf configuration. NOTE: this can be leveraged to execute arbitrary code with root privileges by setting malloc_lib. NOTE: the affected MySQL version information is from Oracle's October 2016 CPU. Oracle has not commented on third-party claims that the issue was silently patched in MySQL 5.5.52, 5.6.33, and 5.7.15.",
+   "cwe": [
+    "CWE-264"
+   ],
+   "kev": false,
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2016-6662",
+   "affects": {
+    "mysql": [
+     {
+      "start_incl": "5.5.0",
+      "end_incl": "5.5.52",
+      "cpe": "oracle:mysql"
+     },
+     {
+      "start_incl": "5.6.0",
+      "end_incl": "5.6.33",
+      "cpe": "oracle:mysql"
+     },
+     {
+      "start_incl": "5.7.0",
+      "end_incl": "5.7.15",
+      "cpe": "oracle:mysql"
+     }
+    ],
+    "mariadb": [
+     {
+      "start_incl": "5.5.20",
+      "end_excl": "5.5.51",
+      "cpe": "mariadb:mariadb"
+     },
+     {
+      "start_incl": "10.0.0",
+      "end_excl": "10.0.27",
+      "cpe": "mariadb:mariadb"
+     },
+     {
+      "start_incl": "10.1.0",
+      "end_excl": "10.1.17",
+      "cpe": "mariadb:mariadb"
+     }
+    ]
+   }
+  },
+  {
+   "id": "CVE-2016-8704",
+   "published": "2017-01-06",
+   "cvss": {
+    "version": "3.0",
+    "score": 9.8,
+    "severity": "CRITICAL",
+    "vector": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+   },
+   "description": "An integer overflow in the process_bin_append_prepend function in Memcached, which is responsible for processing multiple commands of Memcached binary protocol, can be abused to cause heap overflow and lead to remote code execution.",
+   "cwe": [
+    "CWE-190"
+   ],
+   "kev": false,
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2016-8704",
+   "affects": {
+    "memcached": [
+     {
+      "end_incl": "1.4.31",
+      "cpe": "memcached:memcached"
+     }
+    ]
+   }
+  },
+  {
+   "id": "CVE-2017-7529",
+   "published": "2017-07-13",
+   "cvss": {
+    "version": "3.1",
+    "score": 7.5,
+    "severity": "HIGH",
+    "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N"
+   },
+   "description": "Nginx versions since 0.5.6 up to and including 1.13.2 are vulnerable to integer overflow vulnerability in nginx range filter module resulting into leak of potentially sensitive information triggered by specially crafted request.",
+   "cwe": [
+    "CWE-190"
+   ],
+   "kev": false,
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2017-7529",
+   "affects": {
+    "nginx": [
+     {
+      "start_incl": "0.5.6",
+      "end_incl": "1.12.1",
+      "cpe": "f5:nginx"
+     },
+     {
+      "start_incl": "1.13.0",
+      "end_incl": "1.13.2",
+      "cpe": "f5:nginx"
+     }
+    ]
+   }
+  },
+  {
+   "id": "CVE-2017-8917",
+   "published": "2017-05-17",
+   "cvss": {
+    "version": "3.0",
+    "score": 9.8,
+    "severity": "CRITICAL",
+    "vector": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+   },
+   "description": "SQL injection vulnerability in Joomla! 3.7.x before 3.7.1 allows attackers to execute arbitrary SQL commands via unspecified vectors.",
+   "cwe": [
+    "CWE-89"
+   ],
+   "kev": false,
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2017-8917",
+   "affects": {
+    "joomla": [
+     {
+      "exact": "3.7.0",
+      "cpe": "joomla:joomla!"
+     }
+    ]
+   }
+  },
+  {
+   "id": "CVE-2018-1000115",
+   "published": "2018-03-05",
+   "cvss": {
+    "version": "3.0",
+    "score": 7.5,
+    "severity": "HIGH",
+    "vector": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+   },
+   "description": "Memcached version 1.5.5 contains an Insufficient Control of Network Message Volume (Network Amplification, CWE-406) vulnerability in the UDP support of the memcached server that can result in denial of service via network flood (traffic amplification of 1:50,000 has been reported by reliable sources). This attack appear to be exploitable via network connectivity to port 11211 UDP. This vulnerability appears to have been fixed in 1.5.6 due to the disabling of the UDP protocol by default.",
+   "cwe": [
+    "CWE-400"
+   ],
+   "kev": false,
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2018-1000115",
+   "affects": {
+    "memcached": [
+     {
+      "exact": "1.5.5",
+      "cpe": "memcached:memcached"
+     }
+    ]
+   }
+  },
+  {
+   "id": "CVE-2018-14040",
+   "published": "2018-07-13",
+   "cvss": {
+    "version": "3.0",
+    "score": 6.1,
+    "severity": "MEDIUM",
+    "vector": "CVSS:3.0/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N"
+   },
+   "description": "In Bootstrap before 4.1.2, XSS is possible in the collapse data-parent attribute.",
+   "cwe": [
+    "CWE-79"
+   ],
+   "kev": false,
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2018-14040",
+   "affects": {
+    "bootstrap": [
+     {
+      "end_excl": "3.4.0",
+      "cpe": "getbootstrap:bootstrap"
+     },
+     {
+      "start_incl": "4.0.0",
+      "end_excl": "4.1.2",
+      "cpe": "getbootstrap:bootstrap"
+     },
+     {
+      "exact": "4.0.0alpha",
+      "cpe": "getbootstrap:bootstrap"
+     },
+     {
+      "exact": "4.0.0alpha2",
+      "cpe": "getbootstrap:bootstrap"
+     },
+     {
+      "exact": "4.0.0alpha3",
+      "cpe": "getbootstrap:bootstrap"
+     },
+     {
+      "exact": "4.0.0alpha4",
+      "cpe": "getbootstrap:bootstrap"
+     },
+     {
+      "exact": "4.0.0alpha5",
+      "cpe": "getbootstrap:bootstrap"
+     },
+     {
+      "exact": "4.0.0alpha6",
+      "cpe": "getbootstrap:bootstrap"
+     },
+     {
+      "exact": "4.0.0beta",
+      "cpe": "getbootstrap:bootstrap"
+     },
+     {
+      "exact": "4.0.0beta2",
+      "cpe": "getbootstrap:bootstrap"
+     },
+     {
+      "exact": "4.0.0beta3",
+      "cpe": "getbootstrap:bootstrap"
+     }
+    ]
+   }
+  },
+  {
+   "id": "CVE-2018-14041",
+   "published": "2018-07-13",
+   "cvss": {
+    "version": "3.0",
+    "score": 6.1,
+    "severity": "MEDIUM",
+    "vector": "CVSS:3.0/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N"
+   },
+   "description": "In Bootstrap before 4.1.2, XSS is possible in the data-target property of scrollspy.",
+   "cwe": [
+    "CWE-79"
+   ],
+   "kev": false,
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2018-14041",
+   "affects": {
+    "bootstrap": [
+     {
+      "start_incl": "4.0.0",
+      "end_excl": "4.1.2",
+      "cpe": "getbootstrap:bootstrap"
+     },
+     {
+      "exact": "4.0.0alpha",
+      "cpe": "getbootstrap:bootstrap"
+     },
+     {
+      "exact": "4.0.0alpha2",
+      "cpe": "getbootstrap:bootstrap"
+     },
+     {
+      "exact": "4.0.0alpha3",
+      "cpe": "getbootstrap:bootstrap"
+     },
+     {
+      "exact": "4.0.0alpha4",
+      "cpe": "getbootstrap:bootstrap"
+     },
+     {
+      "exact": "4.0.0alpha5",
+      "cpe": "getbootstrap:bootstrap"
+     },
+     {
+      "exact": "4.0.0alpha6",
+      "cpe": "getbootstrap:bootstrap"
+     },
+     {
+      "exact": "4.0.0beta",
+      "cpe": "getbootstrap:bootstrap"
+     },
+     {
+      "exact": "4.0.0beta2",
+      "cpe": "getbootstrap:bootstrap"
+     },
+     {
+      "exact": "4.0.0beta3",
+      "cpe": "getbootstrap:bootstrap"
+     }
+    ]
+   }
+  },
+  {
+   "id": "CVE-2018-14042",
+   "published": "2018-07-13",
+   "cvss": {
+    "version": "3.0",
+    "score": 6.1,
+    "severity": "MEDIUM",
+    "vector": "CVSS:3.0/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N"
+   },
+   "description": "In Bootstrap before 4.1.2, XSS is possible in the data-container property of tooltip.",
+   "cwe": [
+    "CWE-79"
+   ],
+   "kev": false,
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2018-14042",
+   "affects": {
+    "bootstrap": [
+     {
+      "end_excl": "3.4.0",
+      "cpe": "getbootstrap:bootstrap"
+     },
+     {
+      "start_incl": "4.0.0",
+      "end_excl": "4.1.2",
+      "cpe": "getbootstrap:bootstrap"
+     },
+     {
+      "exact": "4.0.0alpha",
+      "cpe": "getbootstrap:bootstrap"
+     },
+     {
+      "exact": "4.0.0alpha2",
+      "cpe": "getbootstrap:bootstrap"
+     },
+     {
+      "exact": "4.0.0alpha3",
+      "cpe": "getbootstrap:bootstrap"
+     },
+     {
+      "exact": "4.0.0alpha4",
+      "cpe": "getbootstrap:bootstrap"
+     },
+     {
+      "exact": "4.0.0alpha5",
+      "cpe": "getbootstrap:bootstrap"
+     },
+     {
+      "exact": "4.0.0alpha6",
+      "cpe": "getbootstrap:bootstrap"
+     },
+     {
+      "exact": "4.0.0beta",
+      "cpe": "getbootstrap:bootstrap"
+     },
+     {
+      "exact": "4.0.0beta2",
+      "cpe": "getbootstrap:bootstrap"
+     },
+     {
+      "exact": "4.0.0beta3",
+      "cpe": "getbootstrap:bootstrap"
+     }
+    ]
+   }
+  },
+  {
+   "id": "CVE-2018-15473",
+   "published": "2018-08-17",
+   "cvss": {
+    "version": "3.1",
+    "score": 5.3,
+    "severity": "MEDIUM",
+    "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N"
+   },
+   "description": "OpenSSH through 7.7 is prone to a user enumeration vulnerability due to not delaying bailout for an invalid authenticating user until after the packet containing the request has been fully parsed, related to auth2-gss.c, auth2-hostbased.c, and auth2-pubkey.c.",
+   "cwe": [
+    "CWE-362"
+   ],
+   "kev": false,
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2018-15473",
+   "affects": {
+    "openssh": [
+     {
+      "end_incl": "7.7",
+      "cpe": "openbsd:openssh"
+     }
+    ]
+   }
+  },
+  {
+   "id": "CVE-2018-7600",
+   "published": "2018-03-29",
+   "cvss": {
+    "version": "3.1",
+    "score": 9.8,
+    "severity": "CRITICAL",
+    "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+   },
+   "description": "Drupal before 7.58, 8.x before 8.3.9, 8.4.x before 8.4.6, and 8.5.x before 8.5.1 allows remote attackers to execute arbitrary code because of an issue affecting multiple subsystems with default or common module configurations.",
+   "cwe": [
+    "CWE-20"
+   ],
+   "kev": true,
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2018-7600",
+   "affects": {
+    "drupal": [
+     {
+      "end_incl": "7.57",
+      "cpe": "drupal:drupal"
+     },
+     {
+      "start_incl": "8.0.0",
+      "end_excl": "8.3.9",
+      "cpe": "drupal:drupal"
+     },
+     {
+      "start_incl": "8.4.0",
+      "end_excl": "8.4.6",
+      "cpe": "drupal:drupal"
+     },
+     {
+      "start_incl": "8.5.0",
+      "end_excl": "8.5.1",
+      "cpe": "drupal:drupal"
+     }
+    ]
+   }
+  },
+  {
+   "id": "CVE-2018-7602",
+   "published": "2018-07-19",
+   "cvss": {
+    "version": "3.1",
+    "score": 9.8,
+    "severity": "CRITICAL",
+    "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+   },
+   "description": "A remote code execution vulnerability exists within multiple subsystems of Drupal 7.x and 8.x. This potentially allows attackers to exploit multiple attack vectors on a Drupal site, which could result in the site being compromised. This vulnerability is related to Drupal core - Highly critical - Remote Code Execution - SA-CORE-2018-002. Both SA-CORE-2018-002 and this vulnerability are being exploited in the wild.",
+   "cwe": [
+    "CWE-94"
+   ],
+   "kev": true,
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2018-7602",
+   "affects": {
+    "drupal": [
+     {
+      "start_incl": "7.0",
+      "end_excl": "7.59",
+      "cpe": "drupal:drupal"
+     },
+     {
+      "start_incl": "8.4.0",
+      "end_excl": "8.4.8",
+      "cpe": "drupal:drupal"
+     },
+     {
+      "start_incl": "8.5.0",
+      "end_excl": "8.5.3",
+      "cpe": "drupal:drupal"
+     }
+    ]
+   }
+  },
+  {
+   "id": "CVE-2019-0211",
+   "published": "2019-04-08",
+   "cvss": {
+    "version": "3.1",
+    "score": 7.8,
+    "severity": "HIGH",
+    "vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H"
+   },
+   "description": "In Apache HTTP Server 2.4 releases 2.4.17 to 2.4.38, with MPM event, worker or prefork, code executing in less-privileged child processes or threads (including scripts executed by an in-process scripting interpreter) could execute arbitrary code with the privileges of the parent process (usually root) by manipulating the scoreboard. Non-Unix systems are not affected.",
+   "cwe": [
+    "CWE-416"
+   ],
+   "kev": true,
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2019-0211",
+   "affects": {
+    "apache_httpd": [
+     {
+      "start_incl": "2.4.17",
+      "end_incl": "2.4.38",
+      "cpe": "apache:http_server"
+     }
+    ]
+   }
+  },
+  {
+   "id": "CVE-2019-10149",
+   "published": "2019-06-05",
+   "cvss": {
+    "version": "3.1",
+    "score": 9.8,
+    "severity": "CRITICAL",
+    "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+   },
+   "description": "A flaw was found in Exim versions 4.87 to 4.91 (inclusive). Improper validation of recipient address in deliver_message() function in /src/deliver.c may lead to remote command execution.",
+   "cwe": [
+    "CWE-78"
+   ],
+   "kev": true,
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2019-10149",
+   "affects": {
+    "exim": [
+     {
+      "start_incl": "4.87",
+      "end_incl": "4.91",
+      "cpe": "exim:exim"
+     }
+    ]
+   }
+  },
+  {
+   "id": "CVE-2019-11043",
+   "published": "2019-10-28",
+   "cvss": {
+    "version": "3.1",
+    "score": 9.8,
+    "severity": "CRITICAL",
+    "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+   },
+   "description": "In PHP versions 7.1.x below 7.1.33, 7.2.x below 7.2.24 and 7.3.x below 7.3.11 in certain configurations of FPM setup it is possible to cause FPM module to write past allocated buffers into the space reserved for FCGI protocol data, thus opening the possibility of remote code execution.",
+   "cwe": [
+    "CWE-120",
+    "CWE-787"
+   ],
+   "kev": true,
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2019-11043",
+   "affects": {
+    "php": [
+     {
+      "start_incl": "7.1.0",
+      "end_excl": "7.1.33",
+      "cpe": "php:php"
+     },
+     {
+      "start_incl": "7.2.0",
+      "end_excl": "7.2.24",
+      "cpe": "php:php"
+     },
+     {
+      "start_incl": "7.3.0",
+      "end_excl": "7.3.11",
+      "cpe": "php:php"
+     }
+    ]
+   }
+  },
+  {
+   "id": "CVE-2019-11358",
+   "published": "2019-04-20",
+   "cvss": {
+    "version": "3.1",
+    "score": 6.1,
+    "severity": "MEDIUM",
+    "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N"
+   },
+   "description": "jQuery before 3.4.0, as used in Drupal, Backdrop CMS, and other products, mishandles jQuery.extend(true, {}, ...) because of Object.prototype pollution. If an unsanitized source object contained an enumerable __proto__ property, it could extend the native Object.prototype.",
+   "cwe": [
+    "CWE-1321"
+   ],
+   "kev": false,
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2019-11358",
+   "affects": {
+    "jquery": [
+     {
+      "end_excl": "3.4.0",
+      "cpe": "jquery:jquery"
+     }
+    ],
+    "drupal": [
+     {
+      "start_incl": "7.0",
+      "end_excl": "7.66",
+      "cpe": "drupal:drupal"
+     },
+     {
+      "start_incl": "8.5.0",
+      "end_excl": "8.5.15",
+      "cpe": "drupal:drupal"
+     },
+     {
+      "start_incl": "8.6.0",
+      "end_excl": "8.6.15",
+      "cpe": "drupal:drupal"
+     }
+    ],
+    "joomla": [
+     {
+      "start_incl": "3.0.0",
+      "end_incl": "3.9.4",
+      "cpe": "joomla:joomla!"
+     }
+    ]
+   }
+  },
+  {
+   "id": "CVE-2019-12815",
+   "published": "2019-07-19",
+   "cvss": {
+    "version": "3.1",
+    "score": 9.8,
+    "severity": "CRITICAL",
+    "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+   },
+   "description": "An arbitrary file copy vulnerability in mod_copy in ProFTPD up to 1.3.5b allows for remote code execution and information disclosure without authentication, a related issue to CVE-2015-3306.",
+   "cwe": [
+    "CWE-755"
+   ],
+   "kev": false,
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2019-12815",
+   "affects": {
+    "proftpd": [
+     {
+      "end_incl": "1.3.5b",
+      "cpe": "proftpd:proftpd"
+     }
+    ]
+   }
+  },
+  {
+   "id": "CVE-2019-18217",
+   "published": "2019-10-21",
+   "cvss": {
+    "version": "3.1",
+    "score": 7.5,
+    "severity": "HIGH",
+    "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+   },
+   "description": "ProFTPD before 1.3.6b and 1.3.7rc before 1.3.7rc2 allows remote unauthenticated denial-of-service due to incorrect handling of overly long commands because main.c in a child process enters an infinite loop.",
+   "cwe": [
+    "CWE-835"
+   ],
+   "kev": false,
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2019-18217",
+   "affects": {
+    "proftpd": [
+     {
+      "end_incl": "1.3.5",
+      "cpe": "proftpd:proftpd"
+     },
+     {
+      "exact": "1.3.6",
+      "cpe": "proftpd:proftpd"
+     },
+     {
+      "exact": "1.3.6a",
+      "cpe": "proftpd:proftpd"
+     },
+     {
+      "exact": "1.3.6rc1",
+      "cpe": "proftpd:proftpd"
+     },
+     {
+      "exact": "1.3.6rc2",
+      "cpe": "proftpd:proftpd"
+     },
+     {
+      "exact": "1.3.6rc3",
+      "cpe": "proftpd:proftpd"
+     },
+     {
+      "exact": "1.3.6rc4",
+      "cpe": "proftpd:proftpd"
+     },
+     {
+      "exact": "1.3.7rc1",
+      "cpe": "proftpd:proftpd"
+     }
+    ]
+   }
+  },
+  {
+   "id": "CVE-2019-6340",
+   "published": "2019-02-21",
+   "cvss": {
+    "version": "3.1",
+    "score": 8.1,
+    "severity": "HIGH",
+    "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H"
+   },
+   "description": "Some field types do not properly sanitize data from non-form sources in Drupal 8.5.x before 8.5.11 and Drupal 8.6.x before 8.6.10. This can lead to arbitrary PHP code execution in some cases. A site is only affected by this if one of the following conditions is met: The site has the Drupal 8 core RESTful Web Services (rest) module enabled and allows PATCH or POST requests, or the site has another web services module enabled, like JSON:API in Drupal 8, or Services or RESTful Web Services in Drupal 7. (Note: The Drupal 7 Services module itself does not require an update at this time, but you should apply other contributed updates associated with this advisory if Services is in use.)",
+   "cwe": [
+    "CWE-502"
+   ],
+   "kev": true,
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2019-6340",
+   "affects": {
+    "drupal": [
+     {
+      "start_incl": "8.5.0",
+      "end_excl": "8.5.11",
+      "cpe": "drupal:drupal"
+     },
+     {
+      "start_incl": "8.6.0",
+      "end_excl": "8.6.10",
+      "cpe": "drupal:drupal"
+     }
+    ]
+   }
+  },
+  {
+   "id": "CVE-2019-8331",
+   "published": "2019-02-20",
+   "cvss": {
+    "version": "3.1",
+    "score": 6.1,
+    "severity": "MEDIUM",
+    "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N"
+   },
+   "description": "In Bootstrap before 3.4.1 and 4.3.x before 4.3.1, XSS is possible in the tooltip or popover data-template attribute.",
+   "cwe": [
+    "CWE-79"
+   ],
+   "kev": false,
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2019-8331",
+   "affects": {
+    "bootstrap": [
+     {
+      "end_excl": "3.4.1",
+      "cpe": "getbootstrap:bootstrap"
+     },
+     {
+      "start_incl": "4.3.0",
+      "end_excl": "4.3.1",
+      "cpe": "getbootstrap:bootstrap"
+     }
+    ]
+   }
+  },
+  {
+   "id": "CVE-2019-9511",
+   "published": "2019-08-13",
+   "cvss": {
+    "version": "3.1",
+    "score": 7.5,
+    "severity": "HIGH",
+    "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+   },
+   "description": "Some HTTP/2 implementations are vulnerable to window size manipulation and stream prioritization manipulation, potentially leading to a denial of service. The attacker requests a large amount of data from a specified resource over multiple streams. They manipulate window size and stream priority to force the server to queue the data in 1-byte chunks. Depending on how efficiently this data is queued, this can consume excess CPU, memory, or both.",
+   "cwe": [
+    "CWE-400",
+    "CWE-770"
+   ],
+   "kev": false,
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2019-9511",
+   "affects": {
+    "nginx": [
+     {
+      "start_incl": "1.9.5",
+      "end_excl": "1.16.1",
+      "cpe": "f5:nginx"
+     },
+     {
+      "start_incl": "1.17.0",
+      "end_incl": "1.17.2",
+      "cpe": "f5:nginx"
+     }
+    ]
+   }
+  },
+  {
+   "id": "CVE-2019-9513",
+   "published": "2019-08-13",
+   "cvss": {
+    "version": "3.1",
+    "score": 7.5,
+    "severity": "HIGH",
+    "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+   },
+   "description": "Some HTTP/2 implementations are vulnerable to resource loops, potentially leading to a denial of service. The attacker creates multiple request streams and continually shuffles the priority of the streams in a way that causes substantial churn to the priority tree. This can consume excess CPU.",
+   "cwe": [
+    "CWE-400"
+   ],
+   "kev": false,
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2019-9513",
+   "affects": {
+    "nginx": [
+     {
+      "start_incl": "1.9.5",
+      "end_excl": "1.16.1",
+      "cpe": "f5:nginx"
+     },
+     {
+      "start_incl": "1.17.0",
+      "end_incl": "1.17.2",
+      "cpe": "f5:nginx"
+     }
+    ]
+   }
+  },
+  {
+   "id": "CVE-2019-9516",
+   "published": "2019-08-13",
+   "cvss": {
+    "version": "3.1",
+    "score": 6.5,
+    "severity": "MEDIUM",
+    "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H"
+   },
+   "description": "Some HTTP/2 implementations are vulnerable to a header leak, potentially leading to a denial of service. The attacker sends a stream of headers with a 0-length header name and 0-length header value, optionally Huffman encoded into 1-byte or greater headers. Some implementations allocate memory for these headers and keep the allocation alive until the session dies. This can consume excess memory.",
+   "cwe": [
+    "CWE-400",
+    "CWE-770"
+   ],
+   "kev": false,
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2019-9516",
+   "affects": {
+    "nginx": [
+     {
+      "start_incl": "1.9.5",
+      "end_excl": "1.16.1",
+      "cpe": "f5:nginx"
+     },
+     {
+      "start_incl": "1.17.0",
+      "end_incl": "1.17.2",
+      "cpe": "f5:nginx"
+     }
+    ]
+   }
+  },
+  {
+   "id": "CVE-2020-11022",
+   "published": "2020-04-29",
+   "cvss": {
+    "version": "3.1",
+    "score": 6.1,
+    "severity": "MEDIUM",
+    "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N"
+   },
+   "description": "In jQuery starting with 1.12.0 and before 3.5.0, passing HTML from untrusted sources - even after sanitizing it - to one of jQuery's DOM manipulation methods (i.e. .html(), .append(), and others) may execute untrusted code. This problem is patched in jQuery 3.5.0.",
+   "cwe": [
+    "CWE-79"
+   ],
+   "kev": false,
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2020-11022",
+   "affects": {
+    "jquery": [
+     {
+      "start_incl": "1.2",
+      "end_excl": "3.5.0",
+      "cpe": "jquery:jquery"
+     }
+    ],
+    "drupal": [
+     {
+      "start_incl": "7.0",
+      "end_excl": "7.70",
+      "cpe": "drupal:drupal"
+     },
+     {
+      "start_incl": "8.7.0",
+      "end_excl": "8.7.14",
+      "cpe": "drupal:drupal"
+     },
+     {
+      "start_incl": "8.8.0",
+      "end_excl": "8.8.6",
+      "cpe": "drupal:drupal"
+     }
+    ]
+   }
+  },
+  {
+   "id": "CVE-2020-11023",
+   "published": "2020-04-29",
+   "cvss": {
+    "version": "3.1",
+    "score": 6.1,
+    "severity": "MEDIUM",
+    "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N"
+   },
+   "description": "In jQuery versions greater than or equal to 1.0.3 and before 3.5.0, passing HTML containing <option> elements from untrusted sources - even after sanitizing it - to one of jQuery's DOM manipulation methods (i.e. .html(), .append(), and others) may execute untrusted code. This problem is patched in jQuery 3.5.0.",
+   "cwe": [
+    "CWE-79"
+   ],
+   "kev": true,
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2020-11023",
+   "affects": {
+    "jquery": [
+     {
+      "start_incl": "1.0.3",
+      "end_excl": "3.5.0",
+      "cpe": "jquery:jquery"
+     }
+    ],
+    "drupal": [
+     {
+      "start_incl": "7.0",
+      "end_excl": "7.70",
+      "cpe": "drupal:drupal"
+     },
+     {
+      "start_incl": "8.7.0",
+      "end_excl": "8.7.14",
+      "cpe": "drupal:drupal"
+     },
+     {
+      "start_incl": "8.8.0",
+      "end_excl": "8.8.6",
+      "cpe": "drupal:drupal"
+     }
+    ]
+   }
+  },
+  {
+   "id": "CVE-2020-13671",
+   "published": "2020-11-20",
+   "cvss": {
+    "version": "3.1",
+    "score": 8.8,
+    "severity": "HIGH",
+    "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H"
+   },
+   "description": "Drupal core does not properly sanitize certain filenames on uploaded files, which can lead to files being interpreted as the incorrect extension and served as the wrong MIME type or executed as PHP for certain hosting configurations. This issue affects: Drupal Drupal Core 9.0 versions prior to 9.0.8, 8.9 versions prior to 8.9.9, 8.8 versions prior to 8.8.11, and 7 versions prior to 7.74.",
+   "cwe": [
+    "CWE-434"
+   ],
+   "kev": true,
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2020-13671",
+   "affects": {
+    "drupal": [
+     {
+      "start_incl": "7.0",
+      "end_excl": "7.74",
+      "cpe": "drupal:drupal"
+     },
+     {
+      "start_incl": "8.8.0",
+      "end_excl": "8.8.11",
+      "cpe": "drupal:drupal"
+     },
+     {
+      "start_incl": "8.9.0",
+      "end_excl": "8.9.9",
+      "cpe": "drupal:drupal"
+     },
+     {
+      "start_incl": "9.0.0",
+      "end_excl": "9.0.8",
+      "cpe": "drupal:drupal"
+     }
+    ]
+   }
+  },
+  {
+   "id": "CVE-2020-15778",
+   "published": "2020-07-24",
+   "cvss": {
+    "version": "3.1",
+    "score": 7.4,
+    "severity": "HIGH",
+    "vector": "CVSS:3.1/AV:A/AC:L/PR:L/UI:R/S:U/C:H/I:H/A:H"
+   },
+   "description": "scp in OpenSSH through 8.3p1 allows command injection in the scp.c toremote function, as demonstrated by backtick characters in the destination argument. NOTE: the vendor reportedly has stated that they intentionally omit validation of \"anomalous argument transfers\" because that could \"stand a great chance of breaking existing workflows.\"",
+   "cwe": [
+    "CWE-78"
+   ],
+   "kev": false,
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2020-15778",
+   "affects": {
+    "openssh": [
+     {
+      "end_excl": "8.3",
+      "cpe": "openbsd:openssh"
+     },
+     {
+      "exact": "8.3",
+      "cpe": "openbsd:openssh"
+     },
+     {
+      "exact": "8.3p1",
+      "cpe": "openbsd:openssh"
+     }
+    ]
+   }
+  },
+  {
+   "id": "CVE-2020-28017",
+   "published": "2021-05-06",
+   "cvss": {
+    "version": "3.1",
+    "score": 9.8,
+    "severity": "CRITICAL",
+    "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+   },
+   "description": "Exim 4 before 4.94.2 allows Integer Overflow to Buffer Overflow in receive_add_recipient via an e-mail message with fifty million recipients. NOTE: remote exploitation may be difficult because of resource consumption.",
+   "cwe": [
+    "CWE-190"
+   ],
+   "kev": false,
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2020-28017",
+   "affects": {
+    "exim": [
+     {
+      "end_excl": "4.94.1",
+      "cpe": "exim:exim"
+     }
+    ]
+   }
+  },
+  {
+   "id": "CVE-2020-9273",
+   "published": "2020-02-20",
+   "cvss": {
+    "version": "3.1",
+    "score": 8.8,
+    "severity": "HIGH",
+    "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H"
+   },
+   "description": "In ProFTPD 1.3.7, it is possible to corrupt the memory pool by interrupting the data transfer channel. This triggers a use-after-free in alloc_pool in pool.c, and possible remote code execution.",
+   "cwe": [
+    "CWE-416"
+   ],
+   "kev": false,
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2020-9273",
+   "affects": {
+    "proftpd": [
+     {
+      "exact": "1.3.7",
+      "cpe": "proftpd:proftpd"
+     }
+    ]
+   }
+  },
+  {
+   "id": "CVE-2021-21703",
+   "published": "2021-10-25",
+   "cvss": {
+    "version": "3.1",
+    "score": 7.0,
+    "severity": "HIGH",
+    "vector": "CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H"
+   },
+   "description": "In PHP versions 7.3.x up to and including 7.3.31, 7.4.x below 7.4.25 and 8.0.x below 8.0.12, when running PHP FPM SAPI with main FPM daemon process running as root and child worker processes running as lower-privileged users, it is possible for the child processes to access memory shared with the main process and write to it, modifying it in a way that would cause the root process to conduct invalid memory reads and writes, which can be used to escalate privileges from local unprivileged user to the root user.",
+   "cwe": [
+    "CWE-284",
+    "CWE-787"
+   ],
+   "kev": false,
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2021-21703",
+   "affects": {
+    "php": [
+     {
+      "start_incl": "7.3.0",
+      "end_incl": "7.3.31",
+      "cpe": "php:php"
+     },
+     {
+      "start_incl": "7.4.0",
+      "end_excl": "7.4.25",
+      "cpe": "php:php"
+     },
+     {
+      "start_incl": "8.0.0",
+      "end_excl": "8.0.12",
+      "cpe": "php:php"
+     }
+    ]
+   }
+  },
+  {
+   "id": "CVE-2021-23017",
+   "published": "2021-06-01",
+   "cvss": {
+    "version": "3.1",
+    "score": 7.7,
+    "severity": "HIGH",
+    "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:L"
+   },
+   "description": "A security issue in nginx resolver was identified, which might allow an attacker who is able to forge UDP packets from the DNS server to cause 1-byte memory overwrite, resulting in worker process crash or potential other impact.",
+   "cwe": [
+    "CWE-193"
+   ],
+   "kev": false,
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2021-23017",
+   "affects": {
+    "nginx": [
+     {
+      "start_incl": "0.6.18",
+      "end_excl": "1.20.1",
+      "cpe": "f5:nginx"
+     }
+    ],
+    "openresty": [
+     {
+      "end_excl": "1.19.3.2",
+      "cpe": "openresty:openresty"
+     }
+    ]
+   }
+  },
+  {
+   "id": "CVE-2021-26691",
+   "published": "2021-06-10",
+   "cvss": {
+    "version": "3.1",
+    "score": 9.8,
+    "severity": "CRITICAL",
+    "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+   },
+   "description": "In Apache HTTP Server versions 2.4.0 to 2.4.46 a specially crafted SessionHeader sent by an origin server could cause a heap overflow",
+   "cwe": [
+    "CWE-122",
+    "CWE-787"
+   ],
+   "kev": false,
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2021-26691",
+   "affects": {
+    "apache_httpd": [
+     {
+      "start_incl": "2.4.0",
+      "end_incl": "2.4.46",
+      "cpe": "apache:http_server"
+     }
+    ]
+   }
+  },
+  {
+   "id": "CVE-2021-27928",
+   "published": "2021-03-19",
+   "cvss": {
+    "version": "3.1",
+    "score": 7.2,
+    "severity": "HIGH",
+    "vector": "CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S:U/C:H/I:H/A:H"
+   },
+   "description": "A remote code execution issue was discovered in MariaDB 10.2 before 10.2.37, 10.3 before 10.3.28, 10.4 before 10.4.18, and 10.5 before 10.5.9; Percona Server through 2021-03-03; and the wsrep patch through 2021-03-03 for MySQL. An untrusted search path leads to eval injection, in which a database SUPER user can execute OS commands after modifying wsrep_provider and wsrep_notify_cmd. NOTE: this does not affect an Oracle product.",
+   "cwe": [
+    "CWE-94"
+   ],
+   "kev": false,
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2021-27928",
+   "affects": {
+    "mariadb": [
+     {
+      "start_incl": "10.2",
+      "end_excl": "10.2.37",
+      "cpe": "mariadb:mariadb"
+     },
+     {
+      "start_incl": "10.3",
+      "end_excl": "10.3.28",
+      "cpe": "mariadb:mariadb"
+     },
+     {
+      "start_incl": "10.4",
+      "end_excl": "10.4.18",
+      "cpe": "mariadb:mariadb"
+     },
+     {
+      "start_incl": "10.5",
+      "end_excl": "10.5.9",
+      "cpe": "mariadb:mariadb"
+     }
+    ]
+   }
+  },
+  {
+   "id": "CVE-2021-28164",
+   "published": "2021-04-01",
+   "cvss": {
+    "version": "3.1",
+    "score": 5.3,
+    "severity": "MEDIUM",
+    "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N"
+   },
+   "description": "In Eclipse Jetty 9.4.37.v20210219 to 9.4.38.v20210224, the default compliance mode allows requests with URIs that contain %2e or %2e%2e segments to access protected resources within the WEB-INF directory. For example a request to /context/%2e/WEB-INF/web.xml can retrieve the web.xml file. This can reveal sensitive information regarding the implementation of a web application.",
+   "cwe": [
+    "CWE-200",
+    "CWE-551"
+   ],
+   "kev": false,
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2021-28164",
+   "affects": {
+    "jetty": [
+     {
+      "exact": "9.4.3720210219",
+      "cpe": "eclipse:jetty"
+     },
+     {
+      "exact": "9.4.3820210224",
+      "cpe": "eclipse:jetty"
+     }
+    ]
+   }
+  },
+  {
+   "id": "CVE-2021-32675",
+   "published": "2021-10-04",
+   "cvss": {
+    "version": "3.1",
+    "score": 7.5,
+    "severity": "HIGH",
+    "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+   },
+   "description": "Redis is an open source, in-memory database that persists on disk. When parsing an incoming Redis Standard Protocol (RESP) request, Redis allocates memory according to user-specified values which determine the number of elements (in the multi-bulk header) and size of each element (in the bulk header). An attacker delivering specially crafted requests over multiple connections can cause the server to allocate significant amount of memory. Because the same parsing mechanism is used to handle authentication requests, this vulnerability can also be exploited by unauthenticated users. The problem is fixed in Redis versions 6.2.6, 6.0.16 and 5.0.14. An additional workaround to mitigate this problem without patching the redis-server executable is to block access to prevent unauthenticated users from connecting to Redis. This can be done in different ways: Using network access control tools like firewalls, iptables, security groups, etc. or Enabling TLS and requiring users to authenticate using client side certificates.",
+   "cwe": [
+    "CWE-770"
+   ],
+   "kev": false,
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2021-32675",
+   "affects": {
+    "redis": [
+     {
+      "start_incl": "5.0.0",
+      "end_excl": "5.0.14",
+      "cpe": "redis:redis"
+     },
+     {
+      "start_incl": "6.0.0",
+      "end_excl": "6.0.16",
+      "cpe": "redis:redis"
+     },
+     {
+      "start_incl": "6.2.0",
+      "end_excl": "6.2.6",
+      "cpe": "redis:redis"
+     }
+    ]
+   }
+  },
+  {
+   "id": "CVE-2021-34429",
+   "published": "2021-07-15",
+   "cvss": {
+    "version": "3.1",
+    "score": 5.3,
+    "severity": "MEDIUM",
+    "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N"
+   },
+   "description": "For Eclipse Jetty versions 9.4.37-9.4.42, 10.0.1-10.0.5 & 11.0.1-11.0.5, URIs can be crafted using some encoded characters to access the content of the WEB-INF directory and/or bypass some security constraints. This is a variation of the vulnerability reported in CVE-2021-28164/GHSA-v7ff-8wcx-gmc5.",
+   "cwe": [
+    "CWE-200",
+    "CWE-551"
+   ],
+   "kev": false,
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2021-34429",
+   "affects": {
+    "jetty": [
+     {
+      "start_incl": "9.4.37",
+      "end_excl": "9.4.43",
+      "cpe": "eclipse:jetty"
+     },
+     {
+      "start_incl": "10.0.1",
+      "end_excl": "10.0.6",
+      "cpe": "eclipse:jetty"
+     },
+     {
+      "start_incl": "11.0.1",
+      "end_excl": "11.0.6",
+      "cpe": "eclipse:jetty"
+     }
+    ]
+   }
+  },
+  {
+   "id": "CVE-2021-3618",
+   "published": "2022-03-23",
+   "cvss": {
+    "version": "3.1",
+    "score": 7.4,
+    "severity": "HIGH",
+    "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:N"
+   },
+   "description": "ALPACA is an application layer protocol content confusion attack, exploiting TLS servers implementing different protocols but using compatible certificates, such as multi-domain or wildcard certificates. A MiTM attacker having access to victim's traffic at the TCP/IP layer can redirect traffic from one subdomain to another, resulting in a valid TLS session. This breaks the authentication of TLS and cross-protocol attacks may be possible where the behavior of one protocol service may compromise the other at the application layer.",
+   "cwe": [
+    "CWE-295"
+   ],
+   "kev": false,
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2021-3618",
+   "affects": {
+    "nginx": [
+     {
+      "end_excl": "1.21.0",
+      "cpe": "f5:nginx"
+     }
+    ],
+    "vsftpd": [
+     {
+      "end_excl": "3.0.4",
+      "cpe": "vsftpd_project:vsftpd"
+     }
+    ]
+   }
+  },
+  {
+   "id": "CVE-2021-39200",
+   "published": "2021-09-09",
+   "cvss": {
+    "version": "3.1",
+    "score": 5.3,
+    "severity": "MEDIUM",
+    "vector": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:H/I:N/A:N"
+   },
+   "description": "WordPress is a free and open-source content management system written in PHP and paired with a MySQL or MariaDB database. In affected versions output data of the function wp_die() can be leaked under certain conditions, which can include data like nonces. It can then be used to perform actions on your behalf. This has been patched in WordPress 5.8.1, along with any older affected versions via minor releases. It's strongly recommended that you keep auto-updates enabled to receive the fix.",
+   "cwe": [
+    "CWE-200"
+   ],
+   "kev": false,
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2021-39200",
+   "affects": {
+    "wordpress": [
+     {
+      "start_incl": "5.2",
+      "end_excl": "5.8.1",
+      "cpe": "wordpress:wordpress"
+     }
+    ]
+   }
+  },
+  {
+   "id": "CVE-2021-39201",
+   "published": "2021-09-09",
+   "cvss": {
+    "version": "3.1",
+    "score": 5.4,
+    "severity": "MEDIUM",
+    "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:R/S:C/C:L/I:L/A:N"
+   },
+   "description": "WordPress is a free and open-source content management system written in PHP and paired with a MySQL or MariaDB database. ### Impact The issue allows an authenticated but low-privileged user (like contributor/author) to execute XSS in the editor. This bypasses the restrictions imposed on users who do not have the permission to post `unfiltered_html`. ### Patches This has been patched in WordPress 5.8, and will be pushed to older versions via minor releases (automatic updates). It's strongly recommended that you keep auto-updates enabled to receive the fix. ### References https://wordpress.org/news/category/releases/ https://hackerone.com/reports/1142140 ### For more information If you have any questions or comments about this advisory: * Open an issue in [HackerOne](https://hackerone.com/wordpress)",
+   "cwe": [
+    "CWE-79"
+   ],
+   "kev": false,
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2021-39201",
+   "affects": {
+    "wordpress": [
+     {
+      "start_incl": "5.0",
+      "end_excl": "5.8",
+      "cpe": "wordpress:wordpress"
+     }
+    ]
+   }
+  },
+  {
+   "id": "CVE-2021-40438",
+   "published": "2021-09-16",
+   "cvss": {
+    "version": "3.1",
+    "score": 9.0,
+    "severity": "CRITICAL",
+    "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:C/C:H/I:H/A:H"
+   },
+   "description": "A crafted request uri-path can cause mod_proxy to forward the request to an origin server choosen by the remote user. This issue affects Apache HTTP Server 2.4.48 and earlier.",
+   "cwe": [
+    "CWE-918"
+   ],
+   "kev": true,
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2021-40438",
+   "affects": {
+    "apache_httpd": [
+     {
+      "end_incl": "2.4.48",
+      "cpe": "apache:http_server"
+     }
+    ]
+   }
+  },
+  {
+   "id": "CVE-2021-41617",
+   "published": "2021-09-26",
+   "cvss": {
+    "version": "3.1",
+    "score": 7.0,
+    "severity": "HIGH",
+    "vector": "CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H"
+   },
+   "description": "sshd in OpenSSH 6.2 through 8.x before 8.8, when certain non-default configurations are used, allows privilege escalation because supplemental groups are not initialized as expected. Helper programs for AuthorizedKeysCommand and AuthorizedPrincipalsCommand may run with privileges associated with group memberships of the sshd process, if the configuration specifies running the command as a different user.",
+   "cwe": [],
+   "kev": false,
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2021-41617",
+   "affects": {
+    "openssh": [
+     {
+      "start_incl": "6.2",
+      "end_excl": "8.8",
+      "cpe": "openbsd:openssh"
+     }
+    ]
+   }
+  },
+  {
+   "id": "CVE-2021-41773",
+   "published": "2021-10-05",
+   "cvss": {
+    "version": "3.1",
+    "score": 9.8,
+    "severity": "CRITICAL",
+    "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+   },
+   "description": "A flaw was found in a change made to path normalization in Apache HTTP Server 2.4.49. An attacker could use a path traversal attack to map URLs to files outside the directories configured by Alias-like directives. If files outside of these directories are not protected by the usual default configuration \"require all denied\", these requests can succeed. If CGI scripts are also enabled for these aliased pathes, this could allow for remote code execution. This issue is known to be exploited in the wild. This issue only affects Apache 2.4.49 and not earlier versions. The fix in Apache HTTP Server 2.4.50 was found to be incomplete, see CVE-2021-42013.",
+   "cwe": [
+    "CWE-22"
+   ],
+   "kev": true,
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2021-41773",
+   "affects": {
+    "apache_httpd": [
+     {
+      "exact": "2.4.49",
+      "cpe": "apache:http_server"
+     }
+    ]
+   }
+  },
+  {
+   "id": "CVE-2021-42013",
+   "published": "2021-10-07",
+   "cvss": {
+    "version": "3.1",
+    "score": 9.8,
+    "severity": "CRITICAL",
+    "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+   },
+   "description": "It was found that the fix for CVE-2021-41773 in Apache HTTP Server 2.4.50 was insufficient. An attacker could use a path traversal attack to map URLs to files outside the directories configured by Alias-like directives. If files outside of these directories are not protected by the usual default configuration \"require all denied\", these requests can succeed. If CGI scripts are also enabled for these aliased pathes, this could allow for remote code execution. This issue only affects Apache 2.4.49 and Apache 2.4.50 and not earlier versions.",
+   "cwe": [
+    "CWE-22"
+   ],
+   "kev": true,
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2021-42013",
+   "affects": {
+    "apache_httpd": [
+     {
+      "exact": "2.4.49",
+      "cpe": "apache:http_server"
+     },
+     {
+      "exact": "2.4.50",
+      "cpe": "apache:http_server"
+     }
+    ]
+   }
+  },
+  {
+   "id": "CVE-2021-44790",
+   "published": "2021-12-20",
+   "cvss": {
+    "version": "3.1",
+    "score": 9.8,
+    "severity": "CRITICAL",
+    "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+   },
+   "description": "A carefully crafted request body can cause a buffer overflow in the mod_lua multipart parser (r:parsebody() called from Lua scripts). The Apache httpd team is not aware of an exploit for the vulnerabilty though it might be possible to craft one. This issue affects Apache HTTP Server 2.4.51 and earlier.",
+   "cwe": [
+    "CWE-787"
+   ],
+   "kev": false,
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2021-44790",
+   "affects": {
+    "apache_httpd": [
+     {
+      "end_excl": "2.4.52",
+      "cpe": "apache:http_server"
+     }
+    ]
+   }
+  },
+  {
+   "id": "CVE-2022-21661",
+   "published": "2022-01-06",
+   "cvss": {
+    "version": "3.1",
+    "score": 7.5,
+    "severity": "HIGH",
+    "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N"
+   },
+   "description": "WordPress is a free and open-source content management system written in PHP and paired with a MariaDB database. Due to improper sanitization in WP_Query, there can be cases where SQL injection is possible through plugins or themes that use it in a certain way. This has been patched in WordPress version 5.8.3. Older affected versions are also fixed via security release, that go back till 3.7.37. We strongly recommend that you keep auto-updates enabled. There are no known workarounds for this vulnerability.",
+   "cwe": [
+    "CWE-89"
+   ],
+   "kev": false,
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2022-21661",
+   "affects": {
+    "wordpress": [
+     {
+      "start_incl": "3.7",
+      "end_excl": "3.7.37",
+      "cpe": "wordpress:wordpress"
+     },
+     {
+      "start_incl": "3.8",
+      "end_excl": "3.8.37",
+      "cpe": "wordpress:wordpress"
+     },
+     {
+      "start_incl": "3.9",
+      "end_excl": "3.9.35",
+      "cpe": "wordpress:wordpress"
+     },
+     {
+      "start_incl": "4.0",
+      "end_excl": "4.0.34",
+      "cpe": "wordpress:wordpress"
+     },
+     {
+      "start_incl": "4.1",
+      "end_excl": "4.1.34",
+      "cpe": "wordpress:wordpress"
+     },
+     {
+      "start_incl": "4.2",
+      "end_excl": "4.2.31",
+      "cpe": "wordpress:wordpress"
+     },
+     {
+      "start_incl": "4.3",
+      "end_excl": "4.3.27",
+      "cpe": "wordpress:wordpress"
+     },
+     {
+      "start_incl": "4.4",
+      "end_excl": "4.4.26",
+      "cpe": "wordpress:wordpress"
+     },
+     {
+      "start_incl": "4.5",
+      "end_excl": "4.5.25",
+      "cpe": "wordpress:wordpress"
+     },
+     {
+      "start_incl": "4.6",
+      "end_excl": "4.6.22",
+      "cpe": "wordpress:wordpress"
+     },
+     {
+      "start_incl": "4.7",
+      "end_excl": "4.7.22",
+      "cpe": "wordpress:wordpress"
+     },
+     {
+      "start_incl": "4.8",
+      "end_excl": "4.8.18",
+      "cpe": "wordpress:wordpress"
+     },
+     {
+      "start_incl": "4.9",
+      "end_excl": "4.9.19",
+      "cpe": "wordpress:wordpress"
+     },
+     {
+      "start_incl": "5.0",
+      "end_excl": "5.0.15",
+      "cpe": "wordpress:wordpress"
+     },
+     {
+      "start_incl": "5.1",
+      "end_excl": "5.1.12",
+      "cpe": "wordpress:wordpress"
+     },
+     {
+      "start_incl": "5.2",
+      "end_excl": "5.2.14",
+      "cpe": "wordpress:wordpress"
+     },
+     {
+      "start_incl": "5.3",
+      "end_excl": "5.3.11",
+      "cpe": "wordpress:wordpress"
+     },
+     {
+      "start_incl": "5.4",
+      "end_excl": "5.4.9",
+      "cpe": "wordpress:wordpress"
+     },
+     {
+      "start_incl": "5.5",
+      "end_excl": "5.5.8",
+      "cpe": "wordpress:wordpress"
+     },
+     {
+      "start_incl": "5.6",
+      "end_excl": "5.6.7",
+      "cpe": "wordpress:wordpress"
+     },
+     {
+      "start_incl": "5.7",
+      "end_excl": "5.7.5",
+      "cpe": "wordpress:wordpress"
+     },
+     {
+      "start_incl": "5.8",
+      "end_excl": "5.8.3",
+      "cpe": "wordpress:wordpress"
+     }
+    ]
+   }
+  },
+  {
+   "id": "CVE-2022-21662",
+   "published": "2022-01-06",
+   "cvss": {
+    "version": "3.1",
+    "score": 5.4,
+    "severity": "MEDIUM",
+    "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:R/S:C/C:L/I:L/A:N"
+   },
+   "description": "WordPress is a free and open-source content management system written in PHP and paired with a MariaDB database. Low-privileged authenticated users (like author) in WordPress core are able to execute JavaScript/perform stored XSS attack, which can affect high-privileged users. This has been patched in WordPress version 5.8.3. Older affected versions are also fixed via security release, that go back till 3.7.37. We strongly recommend that you keep auto-updates enabled. There are no known workarounds for this issue.",
+   "cwe": [
+    "CWE-79"
+   ],
+   "kev": false,
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2022-21662",
+   "affects": {
+    "wordpress": [
+     {
+      "end_excl": "5.8.3",
+      "cpe": "wordpress:wordpress"
+     }
+    ]
+   }
+  },
+  {
+   "id": "CVE-2022-21663",
+   "published": "2022-01-06",
+   "cvss": {
+    "version": "3.1",
+    "score": 7.2,
+    "severity": "HIGH",
+    "vector": "CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S:U/C:H/I:H/A:H"
+   },
+   "description": "WordPress is a free and open-source content management system written in PHP and paired with a MariaDB database. On a multisite, users with Super Admin role can bypass explicit/additional hardening under certain conditions through object injection. This has been patched in WordPress version 5.8.3. Older affected versions are also fixed via security release, that go back till 3.7.37. We strongly recommend that you keep auto-updates enabled. There are no known workarounds for this issue.",
+   "cwe": [
+    "CWE-502",
+    "CWE-74"
+   ],
+   "kev": false,
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2022-21663",
+   "affects": {
+    "wordpress": [
+     {
+      "end_excl": "5.8.3",
+      "cpe": "wordpress:wordpress"
+     }
+    ]
+   }
+  },
+  {
+   "id": "CVE-2022-21664",
+   "published": "2022-01-06",
+   "cvss": {
+    "version": "3.1",
+    "score": 8.8,
+    "severity": "HIGH",
+    "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H"
+   },
+   "description": "WordPress is a free and open-source content management system written in PHP and paired with a MariaDB database. Due to lack of proper sanitization in one of the classes, there's potential for unintended SQL queries to be executed. This has been patched in WordPress version 5.8.3. Older affected versions are also fixed via security release, that go back till 4.1.34. We strongly recommend that you keep auto-updates enabled. There are no known workarounds for this issue.",
+   "cwe": [
+    "CWE-89"
+   ],
+   "kev": false,
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2022-21664",
+   "affects": {
+    "wordpress": [
+     {
+      "end_excl": "5.8.3",
+      "cpe": "wordpress:wordpress"
+     }
+    ]
+   }
+  },
+  {
+   "id": "CVE-2022-22720",
+   "published": "2022-03-14",
+   "cvss": {
+    "version": "3.1",
+    "score": 9.8,
+    "severity": "CRITICAL",
+    "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+   },
+   "description": "Apache HTTP Server 2.4.52 and earlier fails to close inbound connection when errors are encountered discarding the request body, exposing the server to HTTP Request Smuggling",
+   "cwe": [
+    "CWE-444"
+   ],
+   "kev": false,
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2022-22720",
+   "affects": {
+    "apache_httpd": [
+     {
+      "end_incl": "2.4.52",
+      "cpe": "apache:http_server"
+     }
+    ]
+   }
+  },
+  {
+   "id": "CVE-2022-23943",
+   "published": "2022-03-14",
+   "cvss": {
+    "version": "3.1",
+    "score": 9.8,
+    "severity": "CRITICAL",
+    "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+   },
+   "description": "Out-of-bounds Write vulnerability in mod_sed of Apache HTTP Server allows an attacker to overwrite heap memory with possibly attacker provided data. This issue affects Apache HTTP Server 2.4 version 2.4.52 and prior versions.",
+   "cwe": [
+    "CWE-190",
+    "CWE-787"
+   ],
+   "kev": false,
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2022-23943",
+   "affects": {
+    "apache_httpd": [
+     {
+      "start_incl": "2.4.0",
+      "end_excl": "2.4.53",
+      "cpe": "apache:http_server"
+     }
+    ]
+   }
+  },
+  {
+   "id": "CVE-2022-24834",
+   "published": "2023-07-13",
+   "cvss": {
+    "version": "3.1",
+    "score": 8.8,
+    "severity": "HIGH",
+    "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H"
+   },
+   "description": "Redis is an in-memory database that persists on disk. A specially crafted Lua script executing in Redis can trigger a heap overflow in the cjson library, and result with heap corruption and potentially remote code execution. The problem exists in all versions of Redis with Lua scripting support, starting from 2.6, and affects only authenticated and authorized users. The problem is fixed in versions 7.0.12, 6.2.13, and 6.0.20.",
+   "cwe": [
+    "CWE-122",
+    "CWE-680"
+   ],
+   "kev": false,
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2022-24834",
+   "affects": {
+    "redis": [
+     {
+      "start_incl": "2.6.0",
+      "end_excl": "6.0.20",
+      "cpe": "redis:redis"
+     },
+     {
+      "start_incl": "6.2.0",
+      "end_excl": "6.2.13",
+      "cpe": "redis:redis"
+     },
+     {
+      "start_incl": "7.0.0",
+      "end_excl": "7.0.12",
+      "cpe": "redis:redis"
+     }
+    ]
+   }
+  },
+  {
+   "id": "CVE-2022-31625",
+   "published": "2022-06-16",
+   "cvss": {
+    "version": "3.1",
+    "score": 8.1,
+    "severity": "HIGH",
+    "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H"
+   },
+   "description": "In PHP versions 7.4.x below 7.4.30, 8.0.x below 8.0.20, and 8.1.x below 8.1.7, when using Postgres database extension, supplying invalid parameters to the parametrized query may lead to PHP attempting to free memory using uninitialized data as pointers. This could lead to RCE vulnerability or denial of service.",
+   "cwe": [
+    "CWE-590",
+    "CWE-763",
+    "CWE-824"
+   ],
+   "kev": false,
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2022-31625",
+   "affects": {
+    "php": [
+     {
+      "start_incl": "7.4.0",
+      "end_excl": "7.4.30",
+      "cpe": "php:php"
+     },
+     {
+      "start_incl": "8.0.0",
+      "end_excl": "8.0.20",
+      "cpe": "php:php"
+     },
+     {
+      "start_incl": "8.1.0",
+      "end_excl": "8.1.7",
+      "cpe": "php:php"
+     }
+    ]
+   }
+  },
+  {
+   "id": "CVE-2022-31626",
+   "published": "2022-06-16",
+   "cvss": {
+    "version": "3.1",
+    "score": 8.8,
+    "severity": "HIGH",
+    "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H"
+   },
+   "description": "In PHP versions 7.4.x below 7.4.30, 8.0.x below 8.0.20, and 8.1.x below 8.1.7, when pdo_mysql extension with mysqlnd driver, if the third party is allowed to supply host to connect to and the password for the connection, password of excessive length can trigger a buffer overflow in PHP, which can lead to a remote code execution vulnerability.",
+   "cwe": [
+    "CWE-120"
+   ],
+   "kev": false,
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2022-31626",
+   "affects": {
+    "php": [
+     {
+      "start_incl": "7.4.0",
+      "end_excl": "7.4.30",
+      "cpe": "php:php"
+     },
+     {
+      "start_incl": "8.0.0",
+      "end_excl": "8.0.20",
+      "cpe": "php:php"
+     },
+     {
+      "start_incl": "8.1.0",
+      "end_excl": "8.1.7",
+      "cpe": "php:php"
+     }
+    ]
+   }
+  },
+  {
+   "id": "CVE-2022-31813",
+   "published": "2022-06-09",
+   "cvss": {
+    "version": "3.1",
+    "score": 9.8,
+    "severity": "CRITICAL",
+    "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+   },
+   "description": "Apache HTTP Server 2.4.53 and earlier may not send the X-Forwarded-* headers to the origin server based on client side Connection header hop-by-hop mechanism. This may be used to bypass IP based authentication on the origin server/application.",
+   "cwe": [
+    "CWE-345",
+    "CWE-348"
+   ],
+   "kev": false,
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2022-31813",
+   "affects": {
+    "apache_httpd": [
+     {
+      "end_excl": "2.4.54",
+      "cpe": "apache:http_server"
+     }
+    ]
+   }
+  },
+  {
+   "id": "CVE-2022-41741",
+   "published": "2022-10-19",
+   "cvss": {
+    "version": "3.1",
+    "score": 7.8,
+    "severity": "HIGH",
+    "vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H"
+   },
+   "description": "NGINX Open Source before versions 1.23.2 and 1.22.1, NGINX Open Source Subscription before versions R2 P1 and R1 P1, and NGINX Plus before versions R27 P1 and R26 P1 have a vulnerability in the module ngx_http_mp4_module that might allow a local attacker to corrupt NGINX worker memory, resulting in its termination or potential other impact using a specially crafted audio or video file. The issue affects only NGINX products that are built with the ngx_http_mp4_module, when the mp4 directive is used in the configuration file. Further, the attack is possible only if an attacker can trigger processing of a specially crafted audio or video file with the module ngx_http_mp4_module.",
+   "cwe": [
+    "CWE-787"
+   ],
+   "kev": false,
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2022-41741",
+   "affects": {
+    "nginx": [
+     {
+      "start_incl": "1.1.3",
+      "end_incl": "1.22.0",
+      "cpe": "f5:nginx"
+     },
+     {
+      "start_incl": "r22",
+      "end_incl": "r27",
+      "cpe": "f5:nginx"
+     },
+     {
+      "exact": "1.23.0",
+      "cpe": "f5:nginx"
+     },
+     {
+      "exact": "1.23.1",
+      "cpe": "f5:nginx"
+     },
+     {
+      "exact": "r1",
+      "cpe": "f5:nginx"
+     },
+     {
+      "exact": "r2",
+      "cpe": "f5:nginx"
+     }
+    ]
+   }
+  },
+  {
+   "id": "CVE-2022-41742",
+   "published": "2022-10-19",
+   "cvss": {
+    "version": "3.1",
+    "score": 7.1,
+    "severity": "HIGH",
+    "vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:H"
+   },
+   "description": "NGINX Open Source before versions 1.23.2 and 1.22.1, NGINX Open Source Subscription before versions R2 P1 and R1 P1, and NGINX Plus before versions R27 P1 and R26 P1 have a vulnerability in the module ngx_http_mp4_module that might allow a local attacker to cause a worker process crash, or might result in worker process memory disclosure by using a specially crafted audio or video file. The issue affects only NGINX products that are built with the module ngx_http_mp4_module, when the mp4 directive is used in the configuration file. Further, the attack is possible only if an attacker can trigger processing of a specially crafted audio or video file with the module ngx_http_mp4_module.",
+   "cwe": [
+    "CWE-787"
+   ],
+   "kev": false,
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2022-41742",
+   "affects": {
+    "nginx": [
+     {
+      "start_incl": "1.1.3",
+      "end_incl": "1.22.0",
+      "cpe": "f5:nginx"
+     },
+     {
+      "start_incl": "r22",
+      "end_incl": "r27",
+      "cpe": "f5:nginx"
+     },
+     {
+      "exact": "1.23.0",
+      "cpe": "f5:nginx"
+     },
+     {
+      "exact": "1.23.1",
+      "cpe": "f5:nginx"
+     },
+     {
+      "exact": "r1",
+      "cpe": "f5:nginx"
+     },
+     {
+      "exact": "r2",
+      "cpe": "f5:nginx"
+     }
+    ]
+   }
+  },
+  {
+   "id": "CVE-2023-23752",
+   "published": "2023-02-16",
+   "cvss": {
+    "version": "3.1",
+    "score": 5.3,
+    "severity": "MEDIUM",
+    "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N"
+   },
+   "description": "An issue was discovered in Joomla! 4.0.0 through 4.2.7. An improper access check allows unauthorized access to webservice endpoints.",
+   "cwe": [
+    "CWE-284"
+   ],
+   "kev": true,
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2023-23752",
+   "affects": {
+    "joomla": [
+     {
+      "start_incl": "4.0.0",
+      "end_excl": "4.2.8",
+      "cpe": "joomla:joomla!"
+     }
+    ]
+   }
+  },
+  {
+   "id": "CVE-2023-25577",
+   "published": "2023-02-14",
+   "cvss": {
+    "version": "3.1",
+    "score": 7.5,
+    "severity": "HIGH",
+    "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+   },
+   "description": "Werkzeug is a comprehensive WSGI web application library. Prior to version 2.2.3, Werkzeug's multipart form data parser will parse an unlimited number of parts, including file parts. Parts can be a small amount of bytes, but each requires CPU time to parse and may use more memory as Python data. If a request can be made to an endpoint that accesses `request.data`, `request.form`, `request.files`, or `request.get_data(parse_form_data=False)`, it can cause unexpectedly high resource usage. This allows an attacker to cause a denial of service by sending crafted multipart data to an endpoint that will parse it. The amount of CPU time required can block worker processes from handling legitimate requests. The amount of RAM required can trigger an out of memory kill of the process. Unlimited file parts can use up memory and file handles. If many concurrent requests are sent continuously, this can exhaust or kill all available workers. Version 2.2.3 contains a patch for this issue.",
+   "cwe": [
+    "CWE-770"
+   ],
+   "kev": false,
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2023-25577",
+   "affects": {
+    "werkzeug": [
+     {
+      "end_excl": "2.2.3",
+      "cpe": "palletsprojects:werkzeug"
+     }
+    ]
+   }
+  },
+  {
+   "id": "CVE-2023-25690",
+   "published": "2023-03-07",
+   "cvss": {
+    "version": "3.1",
+    "score": 9.8,
+    "severity": "CRITICAL",
+    "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+   },
+   "description": "Some mod_proxy configurations on Apache HTTP Server versions 2.4.0 through 2.4.55 allow a HTTP Request Smuggling attack. Configurations are affected when mod_proxy is enabled along with some form of RewriteRule or ProxyPassMatch in which a non-specific pattern matches some portion of the user-supplied request-target (URL) data and is then re-inserted into the proxied request-target using variable substitution. For example, something like: RewriteEngine on RewriteRule \"^/here/(.*)\" \"http://example.com:8080/elsewhere?$1\"; [P] ProxyPassReverse /here/ http://example.com:8080/ Request splitting/smuggling could result in bypass of access controls in the proxy server, proxying unintended URLs to existing origin servers, and cache poisoning. Users are recommended to update to at least version 2.4.56 of Apache HTTP Server.",
+   "cwe": [
+    "CWE-444"
+   ],
+   "kev": false,
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2023-25690",
+   "affects": {
+    "apache_httpd": [
+     {
+      "start_incl": "2.4.0",
+      "end_incl": "2.4.55",
+      "cpe": "apache:http_server"
+     }
+    ]
+   }
+  },
+  {
+   "id": "CVE-2023-2745",
+   "published": "2023-05-17",
+   "cvss": {
+    "version": "3.1",
+    "score": 5.4,
+    "severity": "MEDIUM",
+    "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:C/C:L/I:L/A:N"
+   },
+   "description": "WordPress Core is vulnerable to Directory Traversal in versions up to, and including, 6.2, via the \u2018wp_lang\u2019 parameter. This allows unauthenticated attackers to access and load arbitrary translation files. In cases where an attacker is able to upload a crafted translation file onto the site, such as via an upload form, this could be also used to perform a Cross-Site Scripting attack.",
+   "cwe": [
+    "CWE-22"
+   ],
+   "kev": false,
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2023-2745",
+   "affects": {
+    "wordpress": [
+     {
+      "end_excl": "4.1.38",
+      "cpe": "wordpress:wordpress"
+     },
+     {
+      "start_incl": "4.2",
+      "end_excl": "4.2.35",
+      "cpe": "wordpress:wordpress"
+     },
+     {
+      "start_incl": "4.3",
+      "end_excl": "4.3.31",
+      "cpe": "wordpress:wordpress"
+     },
+     {
+      "start_incl": "4.4",
+      "end_excl": "4.4.30",
+      "cpe": "wordpress:wordpress"
+     },
+     {
+      "start_incl": "4.5",
+      "end_excl": "4.5.29",
+      "cpe": "wordpress:wordpress"
+     },
+     {
+      "start_incl": "4.6",
+      "end_excl": "4.6.26",
+      "cpe": "wordpress:wordpress"
+     },
+     {
+      "start_incl": "4.7",
+      "end_excl": "4.7.26",
+      "cpe": "wordpress:wordpress"
+     },
+     {
+      "start_incl": "4.8",
+      "end_excl": "4.8.22",
+      "cpe": "wordpress:wordpress"
+     },
+     {
+      "start_incl": "4.9",
+      "end_excl": "4.9.23",
+      "cpe": "wordpress:wordpress"
+     },
+     {
+      "start_incl": "5.0",
+      "end_excl": "5.0.19",
+      "cpe": "wordpress:wordpress"
+     },
+     {
+      "start_incl": "5.1",
+      "end_excl": "5.1.16",
+      "cpe": "wordpress:wordpress"
+     },
+     {
+      "start_incl": "5.2",
+      "end_excl": "5.2.18",
+      "cpe": "wordpress:wordpress"
+     },
+     {
+      "start_incl": "5.3",
+      "end_excl": "5.3.15",
+      "cpe": "wordpress:wordpress"
+     },
+     {
+      "start_incl": "5.4",
+      "end_excl": "5.4.13",
+      "cpe": "wordpress:wordpress"
+     },
+     {
+      "start_incl": "5.5",
+      "end_excl": "5.5.12",
+      "cpe": "wordpress:wordpress"
+     },
+     {
+      "start_incl": "5.6",
+      "end_excl": "5.6.11",
+      "cpe": "wordpress:wordpress"
+     },
+     {
+      "start_incl": "5.7",
+      "end_excl": "5.7.9",
+      "cpe": "wordpress:wordpress"
+     },
+     {
+      "start_incl": "5.8",
+      "end_excl": "5.8.7",
+      "cpe": "wordpress:wordpress"
+     },
+     {
+      "start_incl": "5.9",
+      "end_excl": "5.9.6",
+      "cpe": "wordpress:wordpress"
+     },
+     {
+      "start_incl": "6.0",
+      "end_excl": "6.0.4",
+      "cpe": "wordpress:wordpress"
+     },
+     {
+      "start_incl": "6.1",
+      "end_excl": "6.1.2",
+      "cpe": "wordpress:wordpress"
+     },
+     {
+      "exact": "6.2",
+      "cpe": "wordpress:wordpress"
+     }
+    ]
+   }
+  },
+  {
+   "id": "CVE-2023-3824",
+   "published": "2023-08-11",
+   "cvss": {
+    "version": "3.1",
+    "score": 9.8,
+    "severity": "CRITICAL",
+    "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+   },
+   "description": "In PHP version 8.0.* before 8.0.30, 8.1.* before 8.1.22, and 8.2.* before 8.2.8, when loading phar file, while reading PHAR directory entries, insufficient length checking may lead to a stack buffer overflow, leading potentially to memory corruption or RCE.",
+   "cwe": [
+    "CWE-119"
+   ],
+   "kev": false,
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2023-3824",
+   "affects": {
+    "php": [
+     {
+      "start_incl": "8.0.0",
+      "end_excl": "8.0.30",
+      "cpe": "php:php"
+     },
+     {
+      "start_incl": "8.1.0",
+      "end_excl": "8.1.22",
+      "cpe": "php:php"
+     },
+     {
+      "start_incl": "8.2.0",
+      "end_excl": "8.2.9",
+      "cpe": "php:php"
+     }
+    ]
+   }
+  },
+  {
+   "id": "CVE-2023-38408",
+   "published": "2023-07-20",
+   "cvss": {
+    "version": "3.1",
+    "score": 9.8,
+    "severity": "CRITICAL",
+    "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+   },
+   "description": "The PKCS#11 feature in ssh-agent in OpenSSH before 9.3p2 has an insufficiently trustworthy search path, leading to remote code execution if an agent is forwarded to an attacker-controlled system. (Code in /usr/lib is not necessarily safe for loading into ssh-agent.) NOTE: this issue exists because of an incomplete fix for CVE-2016-10009.",
+   "cwe": [
+    "CWE-428"
+   ],
+   "kev": false,
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2023-38408",
+   "affects": {
+    "openssh": [
+     {
+      "end_excl": "9.3",
+      "cpe": "openbsd:openssh"
+     },
+     {
+      "exact": "9.3",
+      "cpe": "openbsd:openssh"
+     },
+     {
+      "exact": "9.3p1",
+      "cpe": "openbsd:openssh"
+     }
+    ]
+   }
+  },
+  {
+   "id": "CVE-2023-42115",
+   "published": "2024-05-03",
+   "cvss": {
+    "version": "3.0",
+    "score": 9.8,
+    "severity": "CRITICAL",
+    "vector": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+   },
+   "description": "Exim AUTH Out-Of-Bounds Write Remote Code Execution Vulnerability. This vulnerability allows remote attackers to execute arbitrary code on affected installations of Exim. Authentication is not required to exploit this vulnerability. The specific flaw exists within the smtp service, which listens on TCP port 25 by default. The issue results from the lack of proper validation of user-supplied data, which can result in a write past the end of a buffer. An attacker can leverage this vulnerability to execute code in the context of the service account. . Was ZDI-CAN-17434.",
+   "cwe": [
+    "CWE-787"
+   ],
+   "kev": false,
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2023-42115",
+   "affects": {
+    "exim": [
+     {
+      "end_excl": "4.96.1",
+      "cpe": "exim:exim"
+     }
+    ]
+   }
+  },
+  {
+   "id": "CVE-2023-48795",
+   "published": "2023-12-18",
+   "cvss": {
+    "version": "3.1",
+    "score": 5.9,
+    "severity": "MEDIUM",
+    "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:H/A:N"
+   },
+   "description": "The SSH transport protocol with certain OpenSSH extensions, found in OpenSSH before 9.6 and other products, allows remote attackers to bypass integrity checks such that some packets are omitted (from the extension negotiation message), and a client and server may consequently end up with a connection for which some security features have been downgraded or disabled, aka a Terrapin attack. This occurs because the SSH Binary Packet Protocol (BPP), implemented by these extensions, mishandles the handshake phase and mishandles use of sequence numbers. For example, there is an effective attack against SSH's use of ChaCha20-Poly1305 (and CBC with Encrypt-then-MAC). The bypass occurs in chacha20-poly1305@openssh.com and (if CBC is used) the -etm@openssh.com MAC algorithms. This also affects Maverick Synergy Java SSH API before 3.1.0-SNAPSHOT, Dropbear through 2022.83, Ssh before 5.1.1 in Erlang/OTP, PuTTY before 0.80, AsyncSSH before 2.14.2, golang.org/x/crypto before 0.17.0, libssh before 0.10.6, libssh2 through 1.11.0, Thorn Tech SFTP Gateway before 3.4.6, Tera Term before 5.1, Paramiko before 3.4.0, jsch before 0.2.15, SFTPGo before 2.5.6, Netgate pfSense Plus through 23.09.1, Netgate pfSense CE through 2.7.2, HPN-SSH through 18.2.0, ProFTPD before 1.3.8b (and before 1.3.9rc2), ORYX CycloneSSH before 2.3.4, NetSarang XShell 7 before Build 0144, CrushFTP before 10.6.0, ConnectBot SSH library before 2.2.22, Apache MINA sshd through 2.11.0, sshj through 0.37.0, TinySSH through 20230101, trilead-ssh2 6401, LANCOM LCOS and LANconfig, FileZilla before 3.66.4, Nova before 11.8, PKIX-SSH before 14.4, SecureCRT before 9.4.3, Transmit5 before 5.10.4, Win32-OpenSSH before 9.5.0.0p1-Beta, WinSCP before 6.2.2, Bitvise SSH Server before 9.32, Bitvise SSH Client before 9.33, KiTTY through 0.76.1.13, the net-ssh gem 7.2.0 for Ruby, the mscdex ssh2 module before 1.15.0 for Node.js, the thrussh library before 0.35.1 for Rust, and the Russh crate before 0.40.2 for Rust.",
+   "cwe": [
+    "CWE-354"
+   ],
+   "kev": false,
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2023-48795",
+   "affects": {
+    "openssh": [
+     {
+      "end_excl": "9.6",
+      "cpe": "openbsd:openssh"
+     }
+    ],
+    "proftpd": [
+     {
+      "end_incl": "1.3.8b",
+      "cpe": "proftpd:proftpd"
+     }
+    ]
+   }
+  },
+  {
+   "id": "CVE-2023-51385",
+   "published": "2023-12-18",
+   "cvss": {
+    "version": "3.1",
+    "score": 6.5,
+    "severity": "MEDIUM",
+    "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:N"
+   },
+   "description": "In ssh in OpenSSH before 9.6, OS command injection might occur if a user name or host name has shell metacharacters, and this name is referenced by an expansion token in certain situations. For example, an untrusted Git repository can have a submodule with shell metacharacters in a user name or host name.",
+   "cwe": [
+    "CWE-78"
+   ],
+   "kev": false,
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2023-51385",
+   "affects": {
+    "openssh": [
+     {
+      "end_excl": "9.6",
+      "cpe": "openbsd:openssh"
+     }
+    ]
+   }
+  },
+  {
+   "id": "CVE-2024-29041",
+   "published": "2024-03-25",
+   "cvss": {
+    "version": "3.1",
+    "score": 6.1,
+    "severity": "MEDIUM",
+    "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N"
+   },
+   "description": "Express.js minimalist web framework for node. Versions of Express.js prior to 4.19.0 and all pre-release alpha and beta versions of 5.0 are affected by an open redirect vulnerability using malformed URLs. When a user of Express performs a redirect using a user-provided URL Express performs an encode [using `encodeurl`](https://github.com/pillarjs/encodeurl) on the contents before passing it to the `location` header. This can cause malformed URLs to be evaluated in unexpected ways by common redirect allow list implementations in Express applications, leading to an Open Redirect via bypass of a properly implemented allow list. The main method impacted is `res.location()` but this is also called from within `res.redirect()`. The vulnerability is fixed in 4.19.2 and 5.0.0-beta.3.",
+   "cwe": [
+    "CWE-1286",
+    "CWE-601"
+   ],
+   "kev": false,
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-29041",
+   "affects": {
+    "express": [
+     {
+      "end_excl": "4.19.2",
+      "cpe": "openjsf:express"
+     },
+     {
+      "exact": "5.0.0alpha1",
+      "cpe": "openjsf:express"
+     },
+     {
+      "exact": "5.0.0alpha2",
+      "cpe": "openjsf:express"
+     },
+     {
+      "exact": "5.0.0alpha3",
+      "cpe": "openjsf:express"
+     },
+     {
+      "exact": "5.0.0alpha4",
+      "cpe": "openjsf:express"
+     },
+     {
+      "exact": "5.0.0alpha5",
+      "cpe": "openjsf:express"
+     },
+     {
+      "exact": "5.0.0alpha6",
+      "cpe": "openjsf:express"
+     },
+     {
+      "exact": "5.0.0alpha7",
+      "cpe": "openjsf:express"
+     },
+     {
+      "exact": "5.0.0alpha8",
+      "cpe": "openjsf:express"
+     },
+     {
+      "exact": "5.0.0beta1",
+      "cpe": "openjsf:express"
+     },
+     {
+      "exact": "5.0.0beta2",
+      "cpe": "openjsf:express"
+     }
+    ]
+   }
+  },
+  {
+   "id": "CVE-2024-34069",
+   "published": "2024-05-06",
+   "cvss": {
+    "version": "3.1",
+    "score": 7.5,
+    "severity": "HIGH",
+    "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:H/I:H/A:H"
+   },
+   "description": "Werkzeug is a comprehensive WSGI web application library. The debugger in affected versions of Werkzeug can allow an attacker to execute code on a developer's machine under some circumstances. This requires the attacker to get the developer to interact with a domain and subdomain they control, and enter the debugger PIN, but if they are successful it allows access to the debugger even if it is only running on localhost. This also requires the attacker to guess a URL in the developer's application that will trigger the debugger. This vulnerability is fixed in 3.0.3.",
+   "cwe": [
+    "CWE-352"
+   ],
+   "kev": false,
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-34069",
+   "affects": {
+    "werkzeug": [
+     {
+      "end_excl": "3.0.3",
+      "cpe": "palletsprojects:werkzeug"
+     }
+    ]
+   }
+  },
+  {
+   "id": "CVE-2024-38474",
+   "published": "2024-07-01",
+   "cvss": {
+    "version": "3.1",
+    "score": 9.8,
+    "severity": "CRITICAL",
+    "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+   },
+   "description": "Substitution encoding issue in mod_rewrite in Apache HTTP Server 2.4.59 and earlier allows attacker to execute scripts in directories permitted by the configuration but not directly reachable by any URL or source disclosure of scripts meant to only to be executed as CGI. Users are recommended to upgrade to version 2.4.60, which fixes this issue. Some RewriteRules that capture and substitute unsafely will now fail unless rewrite flag \"UnsafeAllow3F\" is specified.",
+   "cwe": [
+    "CWE-116"
+   ],
+   "kev": false,
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-38474",
+   "affects": {
+    "apache_httpd": [
+     {
+      "start_incl": "2.4.0",
+      "end_excl": "2.4.60",
+      "cpe": "apache:http_server"
+     }
+    ]
+   }
+  },
+  {
+   "id": "CVE-2024-38476",
+   "published": "2024-07-01",
+   "cvss": {
+    "version": "3.1",
+    "score": 9.8,
+    "severity": "CRITICAL",
+    "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+   },
+   "description": "Vulnerability in core of Apache HTTP Server 2.4.59 and earlier are vulnerably to information disclosure, SSRF or local script execution via backend applications whose response headers are malicious or exploitable. Users are recommended to upgrade to version 2.4.60, which fixes this issue.",
+   "cwe": [
+    "CWE-829"
+   ],
+   "kev": false,
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-38476",
+   "affects": {
+    "apache_httpd": [
+     {
+      "start_incl": "2.4.0",
+      "end_excl": "2.4.60",
+      "cpe": "apache:http_server"
+     }
+    ]
+   }
+  },
+  {
+   "id": "CVE-2024-4577",
+   "published": "2024-06-09",
+   "cvss": {
+    "version": "3.1",
+    "score": 9.8,
+    "severity": "CRITICAL",
+    "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+   },
+   "description": "In PHP versions 8.1.* before 8.1.29, 8.2.* before 8.2.20, 8.3.* before 8.3.8, when using Apache and PHP-CGI on Windows, if the system is set up to use certain code pages, Windows may use \"Best-Fit\" behavior to replace characters in command line given to Win32 API functions. PHP CGI module may misinterpret those characters as PHP options, which may allow a malicious user to pass options to PHP binary being run, and thus reveal the source code of scripts, run arbitrary PHP code on the server, etc.",
+   "cwe": [
+    "CWE-78"
+   ],
+   "kev": true,
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-4577",
+   "affects": {
+    "php": [
+     {
+      "start_incl": "8.1.0",
+      "end_excl": "8.1.29",
+      "cpe": "php:php"
+     },
+     {
+      "start_incl": "8.2.0",
+      "end_excl": "8.2.20",
+      "cpe": "php:php"
+     },
+     {
+      "start_incl": "8.3.0",
+      "end_excl": "8.3.8",
+      "cpe": "php:php"
+     }
+    ]
+   }
+  },
+  {
+   "id": "CVE-2024-6387",
+   "published": "2024-07-01",
+   "cvss": {
+    "version": "3.1",
+    "score": 8.1,
+    "severity": "HIGH",
+    "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H"
+   },
+   "description": "A security regression (CVE-2006-5051) was discovered in OpenSSH's server (sshd). There is a race condition which can lead sshd to handle some signals in an unsafe manner. An unauthenticated, remote attacker may be able to trigger it by failing to authenticate within a set time period.",
+   "cwe": [
+    "CWE-362",
+    "CWE-364"
+   ],
+   "kev": false,
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-6387",
+   "affects": {
+    "openssh": [
+     {
+      "end_excl": "4.4",
+      "cpe": "openbsd:openssh"
+     },
+     {
+      "start_incl": "8.6",
+      "end_incl": "9.8",
+      "cpe": "openbsd:openssh"
+     },
+     {
+      "exact": "4.4",
+      "cpe": "openbsd:openssh"
+     },
+     {
+      "exact": "8.5p1",
+      "cpe": "openbsd:openssh"
+     },
+     {
+      "exact": "8.6",
+      "cpe": "openbsd:openssh"
+     }
+    ]
+   }
+  },
+  {
+   "id": "CVE-2025-26465",
+   "published": "2025-02-18",
+   "cvss": {
+    "version": "3.1",
+    "score": 6.8,
+    "severity": "MEDIUM",
+    "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:H/I:H/A:N"
+   },
+   "description": "A vulnerability was found in OpenSSH when the VerifyHostKeyDNS option is enabled. A machine-in-the-middle attack can be performed by a malicious machine impersonating a legit server. This issue occurs due to how OpenSSH mishandles error codes in specific conditions when verifying the host key. For an attack to be considered successful, the attacker needs to manage to exhaust the client's memory resource first, turning the attack complexity high.",
+   "cwe": [
+    "CWE-390"
+   ],
+   "kev": false,
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-26465",
+   "affects": {
+    "openssh": [
+     {
+      "start_incl": "6.9",
+      "end_incl": "9.8",
+      "cpe": "openbsd:openssh"
+     },
+     {
+      "exact": "6.8p1",
+      "cpe": "openbsd:openssh"
+     },
+     {
+      "exact": "9.9",
+      "cpe": "openbsd:openssh"
+     },
+     {
+      "exact": "9.9p1",
+      "cpe": "openbsd:openssh"
+     }
+    ]
+   }
+  },
+  {
+   "id": "CVE-2025-26466",
+   "published": "2025-02-28",
+   "cvss": {
+    "version": "3.1",
+    "score": 5.9,
+    "severity": "MEDIUM",
+    "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H"
+   },
+   "description": "A flaw was found in the OpenSSH package. For each ping packet the SSH server receives, a pong packet is allocated in a memory buffer and stored in a queue of packages. It is only freed when the server/client key exchange has finished. A malicious client may keep sending such packages, leading to an uncontrolled increase in memory consumption on the server side. Consequently, the server may become unavailable, resulting in a denial of service attack.",
+   "cwe": [
+    "CWE-770"
+   ],
+   "kev": false,
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-26466",
+   "affects": {
+    "openssh": [
+     {
+      "exact": "9.5p1",
+      "cpe": "openbsd:openssh"
+     },
+     {
+      "exact": "9.6",
+      "cpe": "openbsd:openssh"
+     },
+     {
+      "exact": "9.6p1",
+      "cpe": "openbsd:openssh"
+     },
+     {
+      "exact": "9.7",
+      "cpe": "openbsd:openssh"
+     },
+     {
+      "exact": "9.7p1",
+      "cpe": "openbsd:openssh"
+     },
+     {
+      "exact": "9.8",
+      "cpe": "openbsd:openssh"
+     },
+     {
+      "exact": "9.8p1",
+      "cpe": "openbsd:openssh"
+     },
+     {
+      "exact": "9.9",
+      "cpe": "openbsd:openssh"
+     },
+     {
+      "exact": "9.9p1",
+      "cpe": "openbsd:openssh"
+     }
+    ]
+   }
+  },
+  {
+   "id": "CVE-2025-29927",
+   "published": "2025-03-21",
+   "cvss": {
+    "version": "3.1",
+    "score": 9.1,
+    "severity": "CRITICAL",
+    "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N"
+   },
+   "description": "Next.js is a React framework for building full-stack web applications. Starting in version 1.11.4 and prior to versions 12.3.5, 13.5.9, 14.2.25, and 15.2.3, it is possible to bypass authorization checks within a Next.js application, if the authorization check occurs in middleware. If patching to a safe version is infeasible, it is recommend that you prevent external user requests which contain the x-middleware-subrequest header from reaching your Next.js application. This vulnerability is fixed in 12.3.5, 13.5.9, 14.2.25, and 15.2.3.",
+   "cwe": [
+    "CWE-285",
+    "CWE-863"
+   ],
+   "kev": false,
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-29927",
+   "affects": {
+    "nextjs": [
+     {
+      "start_incl": "11.1.4",
+      "end_excl": "12.3.5",
+      "cpe": "vercel:next.js"
+     },
+     {
+      "start_incl": "13.0.0",
+      "end_excl": "13.5.9",
+      "cpe": "vercel:next.js"
+     },
+     {
+      "start_incl": "14.0.0",
+      "end_excl": "14.2.25",
+      "cpe": "vercel:next.js"
+     },
+     {
+      "start_incl": "15.0.0",
+      "end_excl": "15.2.3",
+      "cpe": "vercel:next.js"
+     }
+    ]
+   }
+  }
+ ]
+}

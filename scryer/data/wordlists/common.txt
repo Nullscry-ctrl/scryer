@@ -1,0 +1,83 @@
+# Scryer default content-discovery wordlist. One path per line; '#' starts a comment.
+# Source control / secrets
+/.git/HEAD
+/.git/config
+/.git/
+/.svn/entries
+/.hg/
+/.env
+/.env.bak
+/.env.local
+/.DS_Store
+/.htpasswd
+/.htaccess
+/web.config
+# Backups / dumps
+/backup
+/backup/
+/backups/
+/backup.zip
+/backup.tar.gz
+/backup.sql
+/db.sql
+/dump.sql
+/database.sql
+/site.zip
+/www.zip
+/index.php.bak
+/wp-config.php.bak
+/config.php.bak
+# Config
+/config
+/config/
+/config.php
+/config.json
+/settings.py
+/appsettings.json
+# Admin / login
+/admin
+/admin/
+/administrator/
+/login
+/login.php
+/wp-admin/
+/wp-login.php
+/user/login
+/phpmyadmin/
+/manager/html
+/cpanel
+/dashboard
+# API / docs
+/api
+/api/
+/api/v1/
+/graphql
+/swagger
+/swagger-ui.html
+/swagger.json
+/openapi.json
+/api-docs
+# Info disclosure / ops
+/robots.txt
+/sitemap.xml
+/server-status
+/server-info
+/phpinfo.php
+/info.php
+/actuator
+/actuator/env
+/metrics
+/debug
+/console
+/.well-known/security.txt
+# Common dirs
+/uploads/
+/files/
+/static/
+/assets/
+/images/
+/tmp/
+/test/
+/dev/
+/old/
+/logs/

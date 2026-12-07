@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scryer Report – {{ doc.scope.engagement }}</title>
+<style>
+:root{--bg:#0f1117;--panel:#171a23;--line:#262b38;--fg:#e6e8ee;--mut:#8b92a5;--acc:#b48cff;
+--critical:#ff3b5c;--high:#ff7a45;--medium:#f5c242;--low:#4fb3ff;--info:#7c8496}
+*{box-sizing:border-box}body{margin:0;font:14px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--fg)}
+.wrap{max-width:1100px;margin:0 auto;padding:32px 24px}
+header{border-bottom:1px solid var(--line);padding-bottom:20px;margin-bottom:24px}
+h1{margin:0;font-size:28px;letter-spacing:.5px}h1 span{color:var(--acc)}.tag{color:var(--mut);margin-top:4px}
+h2{font-size:18px;margin:32px 0 12px}h3{margin:0;font-size:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:14px}
+.card .n{font-size:26px;font-weight:700}.card .l{color:var(--mut);font-size:12px;text-transform:uppercase;letter-spacing:.6px}
+.meta{display:grid;grid-template-columns:160px 1fr;gap:4px 16px}.meta div:nth-child(odd){color:var(--mut)}
+table{width:100%;border-collapse:collapse;margin-top:10px}th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--mut);font-weight:600;font-size:12px;text-transform:uppercase}
+.sev{display:inline-block;padding:1px 8px;border-radius:10px;font-size:11px;font-weight:700;text-transform:uppercase;color:#111}
+{% for s in severities %}.sev-{{s}}{background:var(--{{s}})}.n-{{s}}{color:var(--{{s}})}{% endfor %}
+.host{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:18px;margin-bottom:16px}
+.host.down{opacity:.55}.muted{color:var(--mut)}.fix{color:#b8f5c8}code,pre{font-family:ui-monospace,Consolas,monospace;font-size:12px}
+pre{white-space:pre-wrap;word-break:break-all;margin:4px 0 0;color:var(--mut)}
+.err{color:var(--critical)}
+.web{margin-top:14px;padding:10px 12px;border:1px solid var(--line);border-radius:6px;background:#12151d}
+.chips{margin-top:6px;display:flex;flex-wrap:wrap;gap:6px}
+.chip{background:#232838;border:1px solid var(--line);border-radius:12px;padding:1px 10px;font-size:12px}
+.chip i{color:var(--mut);font-style:normal;margin-left:6px;font-size:11px}.chip.cat-cms{border-color:var(--acc)}
+.hdr{font-size:11px;padding:1px 8px;border-radius:10px;font-family:ui-monospace,Consolas,monospace}
+.st{font-family:ui-monospace,Consolas,monospace;font-weight:700}.st2xx{color:#7ee2a8}.st3xx{color:var(--low)}.st4xx{color:var(--medium)}
+.hdr.ok{background:#173a26;color:#7ee2a8}.hdr.miss{background:#3a1a20;color:#ff8a9b}footer{color:var(--mut);margin-top:40px;font-size:12px;text-align:center}
+</style></head><body><div class="wrap">
+<header><h1><span>◉</span> Scryer <span style="font-weight:400;color:var(--mut)">Reconnaissance Report</span></h1>
+<div class="tag">{{ doc.tool.tagline }} · v{{ doc.tool.version }}</div></header>
+
+<h2>Engagement</h2>
+<div class="card meta">
+<div>Engagement</div><div>{{ doc.scope.engagement }}</div>
+<div>Client</div><div>{{ doc.scope.client }}</div>
+<div>Authorized by</div><div>{{ doc.scope.authorized_by }}{% if doc.scope.reference %} <span class="muted">(ref {{ doc.scope.reference }})</span>{% endif %}</div>
+<div>Authorization window</div><div>{{ doc.scope.valid_from or '—' }} → {{ doc.scope.valid_until or '—' }}</div>
+<div>Scan window (UTC)</div><div>{{ doc.scan.started }} → {{ doc.scan.finished }} ({{ doc.scan.duration_s }}s)</div>
+<div>Ports / rate / threads</div><div>{{ doc.scan.ports_scanned }} ports · {{ doc.scan.rate_limit }} conn/s · {{ doc.scan.threads }} concurrent</div>
+</div>
+
+<h2>Summary</h2>
+<div class="grid">
+<div class="card"><div class="n">{{ doc.summary.hosts_up }}/{{ doc.summary.hosts_total }}</div><div class="l">Hosts up</div></div>
+<div class="card"><div class="n">{{ doc.summary.open_ports }}</div><div class="l">Open ports</div></div>
+{% for s in severities %}<div class="card"><div class="n n-{{s}}">{{ doc.summary.findings[s] }}</div><div class="l">{{ s }}</div></div>{% endfor %}
+</div>
+
+<h2>Hosts</h2>
+{% for h in doc.hosts %}
+<div class="host{% if not h.alive %} down{% endif %}">
+<h3>{{ h.ip }}{% if h.hostnames %} <span class="muted">({{ h.hostnames|join(', ') }})</span>{% endif %}</h3>
+<div class="muted">{% if h.alive %}Up · {{ h.discovery_method }}{% else %}Down / no response{% endif %}</div>
+{% if h.services %}
+<table><tr><th>Port</th><th>Service</th><th>Product / Version</th><th>Banner</th></tr>
+{% for s in h.services %}<tr><td>{{ s.port }}/{{ s.protocol }}</td><td>{{ s.name }}{% if s.tls %} <span class="muted">(TLS)</span>{% endif %}</td>
+<td>{{ s.product or '' }} {{ s.version or '' }}</td><td><code>{{ (s.banner or '')[:120] }}</code></td></tr>{% endfor %}
+</table>{% endif %}
+{% if h.extra.web %}
+{% for port, w in h.extra.web|dictsort %}
+<div class="web"><b>Web · {{ w.url }}</b> <span class="muted">HTTP {{ w.status }}{% if w.title %} · “{{ w.title }}”{% endif %}</span>
+{% if w.redirects %}<div class="muted">Redirects: {{ w.redirects|join(' → ') }}</div>{% endif %}
+<div class="chips">{% for t in w.technologies %}<span class="chip cat-{{ t.category }}">{{ t.name }}{% if t.version %} {{ t.version }}{% endif %}<i>{{ t.category }}</i></span>{% else %}<span class="muted">No technologies identified</span>{% endfor %}</div>
+<div class="chips">{% for hname in w.security_headers.present %}<span class="hdr ok">✔ {{ hname }}</span>{% endfor %}{% for hname in w.security_headers.missing %}<span class="hdr miss">✘ {{ hname }}</span>{% endfor %}</div>
+</div>
+{% endfor %}{% endif %}
+{% if h.extra.tls %}
+{% for port, t in h.extra.tls|dictsort %}{% set c = t.certificate %}
+<div class="web"><b>TLS · port {{ port }}</b> <span class="muted">negotiated {{ t.negotiated.version }} · {{ t.negotiated.cipher }}</span>
+<div class="meta" style="margin-top:8px">
+<div>Subject</div><div>{{ c.subject }}</div>
+<div>Issuer</div><div>{{ c.issuer }}{% if c.self_signed %} <span class="hdr miss">self-signed</span>{% elif not c.trusted %} <span class="hdr miss">untrusted</span>{% else %} <span class="hdr ok">trusted</span>{% endif %}</div>
+<div>SANs</div><div>{{ (c.san_dns + c.san_ip)|join(', ') or '—' }} {% if c.hostname_match %}<span class="hdr ok">matches {{ c.checked_names|join(', ') }}</span>{% else %}<span class="hdr miss">mismatch for {{ c.checked_names|join(', ') }}</span>{% endif %}</div>
+<div>Validity</div><div>{{ c.not_before[:10] }} → {{ c.not_after[:10] }} · {% if c.expired %}<span class="hdr miss">expired {{ -c.days_until_expiry }}d ago</span>{% elif c.days_until_expiry <= 30 %}<span class="hdr miss">{{ c.days_until_expiry }}d left</span>{% else %}<span class="hdr ok">{{ c.days_until_expiry }}d left</span>{% endif %}</div>
+<div>Key / signature</div><div>{{ c.key_type }} {{ c.key_size }}-bit · {{ c.signature_algorithm }}</div>
+<div>Serial</div><div><code>{{ c.serial }}</code></div>
+</div>
+<div class="chips">{% for p, on in t.protocols.items() %}{% if on %}<span class="hdr {{ 'ok' if p in ('TLSv1.2','TLSv1.3') else 'miss' }}">✔ {{ p }}</span>{% else %}<span class="hdr" style="color:var(--mut)">✘ {{ p }}</span>{% endif %}{% endfor %}</div>
+{% if t.weak_ciphers %}<div class="chips">{% for w in t.weak_ciphers %}<span class="hdr miss">{{ w.suite }} · {{ w.group }}</span>{% endfor %}</div>{% endif %}
+</div>
+{% endfor %}{% endif %}
+{% if h.extra.content %}
+{% for port, c in h.extra.content|dictsort %}{% if c.paths %}
+<div class="web"><b>Content discovery · {{ c.base_url }}</b> <span class="muted">{{ c.paths|length }} of {{ c.requested }} paths kept{% if c.wildcard %} · wildcard 200 detected (filtered){% endif %}</span>
+<table><tr><th style="width:70px">Status</th><th>Path</th><th style="width:80px">Size</th><th>Notes</th></tr>
+{% for e in c.paths %}<tr><td><span class="st st{{ (e.status // 100) }}xx">{{ e.status }}</span></td><td><code>{{ e.path }}</code>{% if e.category %} <span class="muted">· {{ e.category }}</span>{% endif %}</td>
+<td>{{ e.length }}</td><td>{% if e.directory_listing %}<b>directory listing</b> {% endif %}{% if e.location %}→ <code>{{ e.location }}</code>{% if e.off_host %} <span class="err">off-host, not followed</span>{% endif %} {% endif %}{% if e.title %}<span class="muted">“{{ e.title }}”</span> {% endif %}{% if e.note %}<span class="muted">{{ e.note }}</span>{% endif %}</td></tr>{% endfor %}
+</table></div>
+{% endif %}{% endfor %}{% endif %}
+{% if h.extra.cve %}
+<div class="web"><b>CVE matching</b> <span class="muted">potential, version-based — not confirmed exploitable</span>
+<table><tr><th>Port</th><th>Product</th><th>Status</th><th>Potential CVEs</th></tr>
+{% for e in h.extra.cve %}<tr><td>{{ e.port }}</td><td>{{ e.product }} {{ e.version or '' }}<div class="muted">{{ e.source }}</div></td>
+<td>{% if e.status == 'ok' %}{{ e.matches|length }} match{{ 'es' if e.matches|length != 1 }}<div class="muted">confidence: {{ e.confidence }}</div>{% elif e.status == 'imprecise' %}<span class="muted">not assessed: version too imprecise</span>{% elif e.status == 'no-version' %}<span class="muted">not assessed: version unknown</span>{% endif %}</td>
+<td>{% for m in e.matches %}<div style="margin-bottom:6px"><span class="sev sev-{{ m.severity }}">{{ m.cvss or 'n/a' }}</span> <a href="{{ m.url }}" style="color:var(--acc)">{{ m.id }}</a>{% if m.kev %} <span class="hdr miss">CISA KEV</span>{% endif %} <span class="muted">affected {{ m.affected }} · matched <b>{{ m.matched_range }}</b></span>
+<div class="muted" style="font-size:12px">{{ m.description[:220] }}{% if m.description|length > 220 %}…{% endif %}</div></div>{% endfor %}</td></tr>{% endfor %}
+</table></div>
+{% endif %}
+{% if h.findings %}
+<table><tr><th style="width:90px">Severity</th><th>Finding</th><th style="width:70px">Port</th></tr>
+{% for f in h.findings %}<tr><td><span class="sev sev-{{ f.severity }}">{{ f.severity }}</span></td>
+<td><b>{{ f.title }}</b><div>{{ f.description }}</div><div class="fix">Remediation: {{ f.remediation }}</div>
+{% if f.evidence %}<pre>{{ f.evidence }}</pre>{% endif %}</td><td>{{ f.port or '' }}</td></tr>{% endfor %}
+</table>{% endif %}
+{% for e in h.errors %}<div class="err">⚠ {{ e }}</div>{% endfor %}
+</div>
+{% endfor %}
+
+{% if doc.refused_targets %}<h2>Refused (out of scope / invalid)</h2>
+<table><tr><th>Target</th><th>Reason</th></tr>{% for r in doc.refused_targets %}<tr><td>{{ r.target }}</td><td>{{ r.reason }}</td></tr>{% endfor %}</table>{% endif %}
+
+<footer>Generated by Scryer v{{ doc.tool.version }} · For authorized security testing only · Scope file: {{ doc.scope.source }}</footer>
+</div></body></html>

@@ -1,0 +1,116 @@
+# Scryer
+**See everything. Scryer.** — an async reconnaissance & enumeration framework for penetration testers.
+
+> ⚠ For **authorized** testing only. Scryer refuses to touch anything outside the scope file you supply,
+> and logs a timestamped authorization record before every scan.
+
+## Install
+Requires **Python 3.10+** on Linux, macOS or Windows. No root/admin rights are needed: scans are unprivileged TCP connects.
+
+**Linux / macOS**
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+pip install .                      # installs the `scryer` command (add -e for development)
+# reproducible environment with the exact tested versions:
+# pip install -r requirements.txt && pip install --no-deps .
+scryer --help
+```
+
+**Windows (PowerShell)**
+```powershell
+py -3 -m venv .venv
+.venv\Scripts\Activate.ps1          # cmd.exe: .venv\Scripts\activate.bat
+pip install .
+scryer --help
+```
+If PowerShell blocks the activate script, run `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned` once.
+
+Without installing, you can also run `python -m scryer ...` from the project folder.
+
+## Run
+1. Copy and edit the scope file: `scope.example.yaml` → `scope.yaml` (engagement, authorizer, validity window, in-scope domains/IPs, exclusions).
+2. Copy and edit the config: `config.example.yaml` → `config.yaml` (point `scope_file` at it, set targets/ports/rate/modules).
+3. Run:
+```bash
+scryer validate -c config.yaml                 # check scope; sends nothing to targets
+scryer scan -c config.yaml                     # prompts you to type AUTHORIZED
+scryer scan -c config.yaml --yes -v            # non-interactive, verbose
+scryer scan -c config.yaml -t 10.0.0.5 -p 22,80,8000-8100 --rate 50 --threads 20
+scryer modules                                 # list pipeline modules
+scryer cve-lookup nginx 1.18.0                 # query the offline CVE dataset
+scryer cve-update                              # refresh it from NVD (set NVD_API_KEY to make it faster)
+```
+Paths in commands and YAML can use `/` on every OS. A relative `scope_file` is resolved against the current directory first, then against the config file's folder.
+
+**Where things go**
+
+| What | Location |
+|---|---|
+| Reports | `reports/scryer_<timestamp>.{json,html}`, relative to the current directory (`output.dir` in the config, or `-o`) |
+| Authorization log | `logs/authorization.log` (JSON lines), relative to the current directory |
+| Built-in wordlist and CVE dataset | inside the installed package (`scryer/data/`) |
+| Updated CVE dataset (`cve-update`) | Linux: `~/.local/share/scryer/cve/` · macOS: `~/Library/Application Support/Scryer/cve/` · Windows: `%LOCALAPPDATA%\Scryer\cve\`. It replaces the built-in dataset automatically once it exists |
+
+**Platform notes**
+- **Windows:** scans run on the selector event loop. Concurrency is capped at 450 connections because `select()` handles at most 512 sockets. Output is forced to UTF-8, so it works in any console.
+- **macOS:** the default open-file limit is low (256). For `threads` above about 200, raise it first with `ulimit -n 4096`.
+- **ICMP fallback:** host discovery calls the system `ping` with the right flags for each OS. If `ping` is missing, only TCP probing is used.
+
+## Running tests
+The test suite runs offline in under a second. Every socket, DNS lookup and HTTP call is mocked, and a test fails if anything touches the real network.
+```bash
+pip install -e ".[test]"      # or: pip install pytest
+pytest                        # all tests
+pytest tests/test_cve.py -v   # one area
+```
+| File | Covers |
+|---|---|
+| `tests/test_cve.py` | version comparison, range matching, and the cases that must not flag (out of range, past the fix, too imprecise, unknown); NVD parsing; spot checks of the bundled dataset |
+| `tests/test_scope.py` | allowed vs refused targets, exclusions, wildcards, CIDR expansion, authorization window, the engine re-checking scope, CLI refusal |
+| `tests/test_http_modules.py` | off-host redirects never followed, redirect cap, security headers, content discovery guard against servers that answer every path, content checks, scope |
+| `tests/test_report.py` | valid JSON, well-formed HTML, and attacker-controlled text escaped (no XSS) |
+
+## Scope enforcement
+- A scope file is **mandatory**. Targets are refused unless they match `in_scope` and not `exclude`.
+- Domains: `example.com` matches exactly; `*.example.com` matches subdomains only.
+- IPs/CIDRs: listed targets are expanded and each IP is checked separately (expansions over 65,536 addresses are refused).
+- Scans are refused outside `valid_from`/`valid_until`. Scope is checked again before each host is scanned.
+
+## Phase 1 features
+| Capability | Notes |
+|---|---|
+| Host discovery | Unprivileged TCP probe (SYN-ACK or RST = up), ICMP via system `ping` fallback; `host_discovery: false` treats every host as up |
+| Port scan | asyncio TCP connect, `top` / ranges / `all` |
+| Service/version detection | Banner grab + safe probes: SSH, FTP, SMTP, POP3/IMAP, HTTP(S)/TLS, MySQL/MariaDB, Redis, VNC, memcached, Telnet, WinRM |
+| Web fingerprinting | For each HTTP(S) service: fetches `/`, follows only same-host redirects, and identifies the server, `X-Powered-By`, tech stack (from headers, cookies and HTML) and CMS (WordPress/Joomla/Drupal). Audits HSTS, CSP, X-Frame-Options, X-Content-Type-Options and Referrer-Policy. Results go in `host.technologies` and `host.extra.web` |
+| Content discovery | Requests every path in a wordlist (built-in `scryer/data/wordlists/common.txt`, or `content.wordlist`) on each HTTP(S) service. Filters out servers that answer 200 for every path, records redirects but never follows them, and checks file contents before flagging .git, .env, backups/dumps, config, debug endpoints, directory listings, and admin/login and API paths. Results go in `host.extra.content` |
+| TLS inspection | For each TLS service: certificate details (subject, issuer, SANs, validity dates, days until expiry, key, signature algorithm), self-signed/trust/hostname checks, supported versions from SSLv3 to TLS 1.3 (legacy versions tested with hand-built handshakes), and weak cipher groups (NULL, EXPORT, anonymous, RC4, DES, 3DES). Results go in `host.extra.tls` |
+| CVE matching | Checks detected product versions (from banners and web fingerprinting) against an offline curated dataset (`scryer/data/cve/cves.json`). Affected-version ranges come straight from NVD's CPE data. A product needs a bounded range and at least a major.minor version to be flagged; unknown or partial versions are never flagged. Every match is labelled potential (version-based), severity follows CVSS, and distro builds (e.g. "Ubuntu" in the banner) get low confidence because fixes may have been backported. Results go in `host.extra.cve` |
+| Rate limiting | Global token bucket (`rate_limit` conn/s) plus a concurrency cap (`threads`) |
+| Findings | Each finding has a severity (critical→info) and a remediation note, grouped per host |
+| Reports | JSON + HTML (dark theme), with a summary, per-host services, findings and refused targets |
+| Resilience | Failures are isolated per module and per host and recorded in the report, so the scan continues |
+
+## Architecture
+```
+scryer/
+  cli.py          argparse CLI (scan / validate / modules)
+  config.py       YAML config + port parsing
+  scope.py        scope loading, matching, target resolution, authorization log
+  ratelimit.py    token bucket + semaphore
+  engine.py       runs the module pipeline per host, isolating failures
+  models.py       Service / Finding / HostResult / Severity
+  ui.py           banner, logger, result tables (rich)
+  compat.py       cross-platform helpers (event loop, console, data dirs, ping)
+  cvedb.py        offline CVE dataset, strict version matching, NVD updater
+  modules/        base.py (Module ABC, registry, tcp helpers), discovery, portscan, services, web, tls, content, cve, findings
+  report/         JSON + HTML (Jinja2) writers; add formats to REPORTERS
+```
+**Adding a module:** subclass `Module`, set `name`, implement `async run(self, host)`, decorate it with `@register`, then add its name to `modules:` in the config. Store extra data in `host.extra` and add findings to `host.findings`.
+
+## Roadmap
+Phase 2+: subdomain enumeration · drop-in plugin loader · single-file Windows `.exe` via PyInstaller (`scryer/__main__.py` is the entry point; ship `scryer/data` and `report/templates` as data).
+
+## License
+MIT. See [LICENSE](LICENSE). Use Scryer only against systems you are explicitly authorized to test.
