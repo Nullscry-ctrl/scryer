@@ -5,6 +5,8 @@ No UI code here. A ScanJob runs on a worker thread and reports through a queue o
   ("done", ScanResult)   reports written
   ("error", message)     nothing (more) was scanned; message is meant for the user
   ("stopped", None)      the user pressed Stop
+An UpdateJob refreshes the vulnerability data the same way: ("log", ...), ("update-progress", text),
+then ("update-done", data status) or ("update-failed", message).
 """
 from __future__ import annotations
 
@@ -241,3 +243,53 @@ def _close_loop(loop: asyncio.AbstractEventLoop) -> None:
         loop.run_until_complete(loop.shutdown_default_executor())
     finally:
         loop.close()
+
+
+# ------------------------------------------------------------------ vulnerability data
+UPDATE_FAILED = ("Couldn't download vulnerability data. Check the internet connection and try again; "
+                 "the current data is still used.")
+
+
+def data_status(path: Path | None = None) -> str:
+    """One line on the CVE data the app uses, without parsing all of it (the file is several MB)."""
+    from scryer import cvedb
+    p = Path(path) if path else cvedb.default_db_path()
+    try:
+        raw = p.read_bytes()
+    except OSError:
+        return "No vulnerability data yet."
+    n = raw.count(b'"id":"CVE-') + raw.count(b'"id": "CVE-')
+    kev = raw.count(b'"kev":true') + raw.count(b'"kev": true')
+    text = f"{n:,} CVE{'' if n == 1 else 's'}, {kev:,} exploited in the wild."
+    try:
+        when = datetime.fromisoformat(cvedb._generated(p)).astimezone()
+        text += f" Updated {when.day} {when:%b %Y}."
+    except ValueError:
+        pass
+    return text
+
+
+class UpdateJob:
+    """Downloads fresh vulnerability data on a worker thread and reports through the window's queue:
+    ("log", "info", text), ("update-progress", text), then ("update-done", status) or ("update-failed", message)."""
+
+    def __init__(self, events: queue.Queue, products: list[str] | None = None, path: Path | None = None):
+        self.events, self.products, self.path = events, products, path
+
+    def _log(self, line) -> None:
+        text = str(line).strip()
+        self.events.put(("log", "warn" if text.startswith("!") else "info", text))
+        if m := re.match(r"!?\s*\[(\d+)/(\d+)\]", text):
+            self.events.put(("update-progress", f"Downloading: {m.group(1)} of {m.group(2)} products"))
+
+    def run(self) -> None:
+        from scryer import cvedb
+        try:
+            out = cvedb.update_database(self.path, self.products, log=self._log)
+        except cvedb.UpdateError as e:
+            self._log(f"! {e}")
+            self.events.put(("update-failed", UPDATE_FAILED))
+        except Exception as e:  # never leave the window waiting
+            self.events.put(("update-failed", f"Unexpected error while updating: {type(e).__name__}: {e}"))
+        else:
+            self.events.put(("update-done", data_status(out)))

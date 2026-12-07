@@ -190,3 +190,50 @@ def test_stop_cancels_a_running_scan(tmp_path, monkeypatch):
     assert not worker.is_alive()
     assert drain(events)[-1][0] == "stopped"
     assert not (tmp_path / "reports").exists()
+
+
+# ------------------------------------------------------------------ vulnerability data
+def test_data_status_counts_cves_and_exploited(tmp_path):
+    from scryer.gui.session import data_status
+    db = tmp_path / "cves.json"
+    db.write_text('{"generated":"2026-12-07T10:00:00+00:00","cves":[\n{"id":"CVE-1","kev":true},\n'
+                  '{"id":"CVE-2","kev":false},\n{"id":"CVE-3","kev":false}\n]}\n', encoding="utf-8")
+    assert data_status(db) == "3 CVEs, 1 exploited in the wild. Updated 7 Dec 2026."
+    assert data_status(tmp_path / "missing.json") == "No vulnerability data yet."
+
+
+def run_update_job(monkeypatch, tmp_path, fake):
+    from scryer import cvedb
+    from scryer.gui.session import UpdateJob
+    monkeypatch.setattr(cvedb, "update_database", fake)
+    events = queue.Queue()
+    UpdateJob(events, path=tmp_path / "cves.json").run()
+    out = []
+    while not events.empty():
+        out.append(events.get())
+    return out
+
+
+def test_update_job_reports_progress_and_the_new_data(monkeypatch, tmp_path):
+    def fake(path, products=None, log=print):
+        log("  [1/2] OpenSSH: 139 CVEs")
+        path.write_text('{"generated":"2026-12-07T10:00:00+00:00","cves":[\n{"id":"CVE-1","kev":false}\n]}',
+                        encoding="utf-8")
+        return path
+    events = run_update_job(monkeypatch, tmp_path, fake)
+    assert ("log", "info", "[1/2] OpenSSH: 139 CVEs") in events
+    assert ("update-progress", "Downloading: 1 of 2 products") in events
+    assert events[-1] == ("update-done", "1 CVE, 0 exploited in the wild. Updated 7 Dec 2026.")
+
+
+def test_update_job_reports_failure_in_plain_words(monkeypatch, tmp_path):
+    from scryer import cvedb
+
+    def fake(path, products=None, log=print):
+        raise cvedb.UpdateError("could not download vulnerability data: OpenSSH: <urlopen error getaddrinfo failed>")
+    events = run_update_job(monkeypatch, tmp_path, fake)
+    kind, message = events[-1]
+    assert kind == "update-failed"
+    assert message == ("Couldn't download vulnerability data. Check the internet connection and try again; "
+                       "the current data is still used.")
+    assert any(e[0] == "log" and "getaddrinfo failed" in e[2] for e in events)

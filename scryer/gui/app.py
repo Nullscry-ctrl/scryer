@@ -14,7 +14,9 @@ import customtkinter as ctk
 
 from scryer import __version__
 from scryer.compat import IS_WINDOWS
-from scryer.gui.session import ScanJob, ScanRequest, ScanResult, default_output_dir, split_targets
+from scryer.config import TOP_PORTS
+from scryer.gui.session import (ScanJob, ScanRequest, ScanResult, UpdateJob, data_status, default_output_dir,
+                                split_targets)
 from scryer.modules import REGISTRY
 
 BRAND = Path(__file__).resolve().parent.parent / "data" / "brand"
@@ -27,11 +29,12 @@ ACCENT, ACCENT_HOVER, ON_ACCENT = "#c4b5fd", "#d5cbfe", "#1c1433"
 SUCCESS = "#6ccb5f"
 SEVERITY = {"critical": "#ff99a4", "high": "#ffb27a", "medium": "#f7d774", "low": "#8cc8ff", "info": TEXT3}
 SEVERITY_ORDER = ["critical", "high", "medium", "low"]
+ON_EXPLOITED = "#3b0a12"  # text on the critical-coloured "Exploited" badge
 LOG_COLORS = {"ok": SUCCESS, "warn": SEVERITY["medium"], "error": SEVERITY["critical"], "found": TEXT,
               "info": TEXT2, "debug": TEXT3}
 
 PORT_PRESETS = {  # choice: (ports value, label, hint)
-    "Quick": ("top", "Common ports", "The 43 ports most often open. Quickest."),
+    "Quick": ("top", "Common ports", f"The {len(TOP_PORTS)} ports most often open. Quickest."),
     "Standard": ("1-1024", "Ports 1 to 1024", "Every well-known port."),
     "Full": ("all", "All 65,535 ports", "Thorough, but takes several minutes per host."),
     "Custom": (None, "Custom list", "Numbers and ranges, for example 22,80,8000-8100."),
@@ -144,6 +147,7 @@ class ScryerApp(ctk.CTk):
         self._set_icon()
         self.events: queue.Queue = queue.Queue()
         self.job: ScanJob | None = None
+        self.update_job: UpdateJob | None = None
         self.scope_file: str | None = None
         self.report_paths: list[Path] = []
         self.output_dir = default_output_dir()
@@ -365,6 +369,15 @@ class ScryerApp(ctk.CTk):
         self.scope_label = self._label(row, "", size=13, color=TEXT2)
         self.scope_label.pack(side="left", padx=10, fill="x", expand=True)
         self._show_scope()
+
+        self._heading(box, "Vulnerability data", "Known CVEs from NVD, and CISA's list of those exploited in the "
+                                                 "wild. Updating takes 10 to 20 minutes; you can keep scanning.")
+        row = ctk.CTkFrame(box, fg_color="transparent")
+        row.pack(fill="x", padx=20, pady=(0, 6))
+        self.update_button = self._quiet_button(row, "Update", self.start_update, width=110)
+        self.update_button.pack(side="left", anchor="n")
+        self.data_label = self._label(row, data_status(), size=13, color=TEXT2, wraplength=170)
+        self.data_label.pack(side="left", padx=10, fill="x", expand=True)
 
     def toggle_more_options(self) -> None:
         self._more_shown = not self._more_shown
@@ -656,6 +669,10 @@ class ScryerApp(ctk.CTk):
             self._label(title, f"port {f['port']}", "mono", 12, TEXT3).pack(side="right")
         self._label(title, f["severity"].capitalize(), "strong", 12, SEVERITY[f["severity"]]).pack(
             side="right", padx=(0, 14))
+        if f.get("exploited"):  # a matched CVE is in CISA's known-exploited catalogue
+            ctk.CTkLabel(title, text="Exploited", font=self.fonts("strong", 12), text_color=ON_EXPLOITED,
+                         fg_color=SEVERITY["critical"], corner_radius=4, height=20, width=0, padx=6).pack(
+                side="right", padx=(0, 10))
         self._wrapped(self._label(row, f["description"], size=13, color=TEXT2), 90).grid(
             row=1, column=1, sticky="w", pady=(3, 0))
         fix = ctk.CTkFrame(row, fg_color="transparent")
@@ -689,6 +706,7 @@ class ScryerApp(ctk.CTk):
                                    text="Scanning…" if running else "Start scan",
                                    fg_color=CONTROL if running else ACCENT)
         self.stop_button.configure(state="normal" if running else "disabled")
+        self.update_button.configure(state="disabled" if running or self.update_job else "normal")
         if running:
             self.progress.configure(fg_color=CONTROL, progress_color=ACCENT)
             self.progress.start()
@@ -733,6 +751,27 @@ class ScryerApp(ctk.CTk):
         self.set_running(True)
         threading.Thread(target=self.job.run, daemon=True, name="scryer-scan").start()
 
+    def start_update(self) -> None:
+        if self.update_job is not None or self.job is not None:
+            return
+        self.update_job = UpdateJob(self.events)
+        self.update_button.configure(state="disabled", text="Updating…")
+        self.data_label.configure(text="Connecting to NVD…")
+        self._log("debug", f"Vulnerability data update at {time.strftime('%H:%M:%S')}")
+        threading.Thread(target=self.update_job.run, daemon=True, name="scryer-update").start()
+
+    def _update_finished(self, event: tuple) -> None:
+        self.update_job = None
+        self.update_button.configure(state="disabled" if self.job else "normal", text="Update")
+        if event[0] == "update-done":
+            self.data_label.configure(text=event[1])
+            self._log("ok", f"Vulnerability data updated: {event[1]}")
+            self.status("Vulnerability data updated.", SUCCESS)
+        else:
+            self.data_label.configure(text=data_status())
+            self._log("error", event[1])
+            self.status(event[1], SEVERITY["critical"])
+
     def stop_scan(self) -> None:
         if self.job is not None:
             self.job.stop()
@@ -753,6 +792,12 @@ class ScryerApp(ctk.CTk):
             if event[1] != "debug" and self._results_mode == "scanning":
                 line = str(event[2]).strip()
                 self.scan_activity_label.configure(text=line if len(line) <= 90 else line[:89] + "…")
+            return
+        if kind == "update-progress":
+            self.data_label.configure(text=event[1])
+            return
+        if kind in ("update-done", "update-failed"):
+            self._update_finished(event)
             return
         self.job = None
         if kind == "done":

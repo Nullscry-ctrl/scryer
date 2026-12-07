@@ -137,3 +137,44 @@ def test_a_running_scan_shows_its_latest_activity(app):
     assert app.scan_activity_label.cget("text") == "Port scan: 127.0.0.1"
     app.handle_event(("stopped", None))
     assert app.scan_button.cget("state") == "normal"
+
+
+def test_an_exploited_issue_shows_a_badge(app):
+    doc = fake_doc()
+    doc["hosts"][0]["findings"].insert(0, {
+        "title": "3 known CVEs in nginx 1.18.0, 1 exploited in the wild", "severity": "critical", "port": 80,
+        "description": "d", "remediation": "Upgrade nginx to 1.20.1 or later", "exploited": True})
+    doc["summary"]["findings"]["critical"] = 1
+    app.handle_event(("done", ScanResult(doc, [])))
+    texts = label_texts(app.results_frame)  # a CTkLabel and its inner tk label both carry the text
+    assert texts.count("Exploited") == texts.count("3 known CVEs in nginx 1.18.0, 1 exploited in the wild") > 0
+
+
+def test_vulnerability_data_update_from_the_app(app, monkeypatch):
+    import scryer.gui.app as gui_app
+    started = []
+    monkeypatch.setattr(gui_app.threading, "Thread", lambda target, daemon, name: started.append(name) or
+                        type("T", (), {"start": lambda self: None})())
+    assert app.data_label.cget("text")                       # what data the app has now
+    app.start_update()
+    assert started == ["scryer-update"] and app.update_button.cget("state") == "disabled"
+    app.handle_event(("update-progress", "Downloading: 3 of 40 products"))
+    assert app.data_label.cget("text") == "Downloading: 3 of 40 products"
+    app.handle_event(("update-done", "9,412 CVEs, 1,203 exploited in the wild. Updated 7 Dec 2026."))
+    assert app.data_label.cget("text") == "9,412 CVEs, 1,203 exploited in the wild. Updated 7 Dec 2026."
+    assert app.update_button.cget("state") == "normal" and app.update_job is None
+
+
+def test_a_failed_update_says_so_and_can_be_retried(app):
+    app.update_job = object()
+    app.update_button.configure(state="disabled")
+    app.handle_event(("update-failed", "Couldn't download vulnerability data."))
+    assert "Couldn't download" in app.status_label.cget("text")
+    assert app.update_button.cget("state") == "normal" and app.update_job is None
+
+
+def test_no_data_update_while_scanning(app):
+    app.set_running(True)
+    assert app.update_button.cget("state") == "disabled"
+    app.handle_event(("stopped", None))
+    assert app.update_button.cget("state") == "normal"
